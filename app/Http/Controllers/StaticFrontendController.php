@@ -111,6 +111,9 @@ class StaticFrontendController extends Controller
 
         return response()->file($candidate, [
             'Content-Type' => $mimeType,
+            'Cache-Control' => 'public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800',
+            'CDN-Cache-Control' => 'public, max-age=86400, stale-while-revalidate=604800',
+            'Vercel-CDN-Cache-Control' => 'public, max-age=86400, stale-while-revalidate=604800',
         ]);
     }
 }
