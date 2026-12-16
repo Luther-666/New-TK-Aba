@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\ContactController;
 use App\Http\Controllers\Api\HealthController;
 use App\Http\Controllers\Api\MediaController;
 use App\Http\Controllers\Api\NewsController;
@@ -27,12 +28,21 @@ Route::get('/achievements', [SiteContentController::class, 'getPublicAchievement
 Route::get('/news', [NewsController::class, 'listPublicNews']);
 Route::get('/news/{slug}', [NewsController::class, 'getPublicNewsBySlug']);
 
+// Public contact endpoint
+Route::post('/contacts', [ContactController::class, 'createPublicContact'])
+    ->middleware('pg.ratelimit:public-write');
+
 Route::prefix('admin')->middleware('jwt.admin:admin')->group(function () {
     Route::get('/site-content', [SiteContentController::class, 'getAdminSiteContent']);
     Route::get('/news', [NewsController::class, 'listAdminNews']);
     Route::post('/news', [NewsController::class, 'createArticle']);
     Route::put('/news/{id}', [NewsController::class, 'updateArticle']);
     Route::delete('/news/{id}', [NewsController::class, 'deleteArticle']);
+
+    Route::get('/contacts', [ContactController::class, 'listAdminContacts']);
+    Route::patch('/contacts/{id}', [ContactController::class, 'updateContactStatus']);
+    Route::post('/contacts/{id}/reply', [ContactController::class, 'replyContactByEmail']);
+    Route::delete('/contacts/{id}', [ContactController::class, 'deleteContact']);
 
     Route::middleware('pg.ratelimit:admin-cms')->group(function () {
         Route::post('/media', [MediaController::class, 'store']);
