@@ -3,6 +3,7 @@
 use App\Exceptions\ApiException;
 use App\Http\Middleware\CorsPolicyMiddleware;
 use App\Http\Middleware\JsonPayloadGuardMiddleware;
+use App\Http\Middleware\JwtAuthenticateMiddleware;
 use App\Http\Middleware\PostgresRateLimitMiddleware;
 use App\Http\Middleware\SecurityHeadersMiddleware;
 use App\Services\Support\ApiResponse;
@@ -41,6 +42,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $middleware->alias([
             'pg.ratelimit' => PostgresRateLimitMiddleware::class,
+            'jwt.admin' => JwtAuthenticateMiddleware::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
