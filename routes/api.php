@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\ContactController;
 use App\Http\Controllers\Api\HealthController;
 use App\Http\Controllers\Api\MediaController;
 use App\Http\Controllers\Api\NewsController;
+use App\Http\Controllers\Api\PpdbController;
 use App\Http\Controllers\Api\SiteContentController;
 use Illuminate\Support\Facades\Route;
 
@@ -32,6 +33,18 @@ Route::get('/news/{slug}', [NewsController::class, 'getPublicNewsBySlug']);
 Route::post('/contacts', [ContactController::class, 'createPublicContact'])
     ->middleware('pg.ratelimit:public-write');
 
+// Public PPDB endpoints
+Route::post('/ppdb/uploads', [PpdbController::class, 'uploadDocument'])
+    ->middleware('pg.ratelimit:upload');
+Route::post('/ppdb/registrations', [PpdbController::class, 'createRegistration'])
+    ->middleware('pg.ratelimit:public-write');
+Route::post('/ppdb/payment-proof', [PpdbController::class, 'attachPaymentProof'])
+    ->middleware('pg.ratelimit:public-write');
+Route::post('/ppdb/payment-submissions', [PpdbController::class, 'createPaymentSubmission'])
+    ->middleware('pg.ratelimit:public-write');
+Route::post('/ppdb/payment-submissions/status', [PpdbController::class, 'checkPaymentSubmissionStatus'])
+    ->middleware('pg.ratelimit:payment-status');
+
 Route::prefix('admin')->middleware('jwt.admin:admin')->group(function () {
     Route::get('/site-content', [SiteContentController::class, 'getAdminSiteContent']);
     Route::get('/news', [NewsController::class, 'listAdminNews']);
@@ -43,6 +56,17 @@ Route::prefix('admin')->middleware('jwt.admin:admin')->group(function () {
     Route::patch('/contacts/{id}', [ContactController::class, 'updateContactStatus']);
     Route::post('/contacts/{id}/reply', [ContactController::class, 'replyContactByEmail']);
     Route::delete('/contacts/{id}', [ContactController::class, 'deleteContact']);
+
+    // Admin PPDB endpoints (static paths before /ppdb/{id})
+    Route::get('/ppdb', [PpdbController::class, 'listAdminRegistrations']);
+    Route::get('/ppdb/payments', [PpdbController::class, 'listAdminPaymentSubmissions']);
+    Route::patch('/ppdb/payments/{id}', [PpdbController::class, 'reviewAdminPaymentSubmission']);
+    Route::delete('/ppdb/payments/{id}', [PpdbController::class, 'deleteAdminPaymentSubmission']);
+    Route::get('/ppdb/export', [PpdbController::class, 'exportAdminRegistrationsCsv']);
+    Route::get('/ppdb/documents/{docId}', [PpdbController::class, 'getAdminDocumentBinary']);
+    Route::get('/ppdb/{id}', [PpdbController::class, 'getAdminRegistrationDetail']);
+    Route::patch('/ppdb/{id}', [PpdbController::class, 'updateAdminRegistrationStatus']);
+    Route::delete('/ppdb/{id}', [PpdbController::class, 'deleteAdminRegistration']);
 
     Route::middleware('pg.ratelimit:admin-cms')->group(function () {
         Route::post('/media', [MediaController::class, 'store']);

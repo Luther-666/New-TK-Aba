@@ -1,0 +1,45 @@
+<?php
+
+namespace App\Http\Requests\Ppdb;
+
+use App\Http\Requests\BaseApiRequest;
+
+class ExportPpdbRequest extends BaseApiRequest
+{
+    protected function prepareForValidation(): void
+    {
+        $merged = [];
+        foreach (['search', 'status', 'kelompok', 'program'] as $field) {
+            $val = $this->input($field);
+            if (is_string($val) && trim($val) === '') {
+                $merged[$field] = null;
+            }
+        }
+        if ($merged !== []) {
+            $this->merge($merged);
+        }
+    }
+
+    public function rules(): array
+    {
+        return [
+            'search' => ['nullable', 'string', 'max:120'],
+            'status' => ['nullable', 'string', 'in:baru,verifikasi,diterima,ditolak'],
+            'kelompok' => ['nullable', 'string', 'in:kelompok-a,kelompok-b'],
+            'program' => ['nullable', 'string', 'max:60'],
+        ];
+    }
+
+    /**
+     * @return array{search: ?string, status: ?string, kelompok: ?string, program: ?string}
+     */
+    public function filters(): array
+    {
+        return [
+            'search' => $this->input('search') !== null ? trim((string) $this->input('search')) : null,
+            'status' => $this->input('status') !== null ? (string) $this->input('status') : null,
+            'kelompok' => $this->input('kelompok') !== null ? (string) $this->input('kelompok') : null,
+            'program' => $this->input('program') !== null ? trim((string) $this->input('program')) : null,
+        ];
+    }
+}
