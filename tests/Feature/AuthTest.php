@@ -233,8 +233,8 @@ class AuthTest extends TestCase
         $validToken = $this->signTestToken($admin);
         $parts = explode('.', $validToken);
 
-        $lastChar = substr($parts[2], -1);
-        $tamperedSig = substr($parts[2], 0, -1) . ($lastChar === 'A' ? 'B' : 'A');
+        $firstChar = $parts[2][0];
+        $tamperedSig = ($firstChar === 'A' ? 'B' : 'A') . substr($parts[2], 1);
         $tamperedToken = "{$parts[0]}.{$parts[1]}.{$tamperedSig}";
 
         $now = time();
