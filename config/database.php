@@ -16,7 +16,7 @@ return [
     |
     */
 
-    'default' => env('DB_CONNECTION', 'sqlite'),
+    'default' => env('DB_CONNECTION', 'pgsql'),
 
     /*
     |--------------------------------------------------------------------------
@@ -79,20 +79,68 @@ return [
             ]) : [],
         ],
 
-        'pgsql' => [
-            'driver' => 'pgsql',
-            'url' => env('DB_URL'),
-            'host' => env('DB_HOST', '127.0.0.1'),
-            'port' => env('DB_PORT', '5432'),
-            'database' => env('DB_DATABASE', 'laravel'),
-            'username' => env('DB_USERNAME', 'root'),
-            'password' => env('DB_PASSWORD', ''),
-            'charset' => env('DB_CHARSET', 'utf8'),
-            'prefix' => '',
-            'prefix_indexes' => true,
-            'search_path' => 'public',
-            'sslmode' => 'prefer',
-        ],
+        'pgsql' => (function (): array {
+            $isTesting = env('APP_ENV', 'production') === 'testing';
+            $databaseUrl = $isTesting
+                ? (env('DATABASE_URL_TEST') ?: env('DATABASE_URL'))
+                : env('DATABASE_URL');
+
+            $host = env('DB_HOST', '127.0.0.1');
+            $port = env('DB_PORT', '5432');
+            $database = env('DB_DATABASE', 'kindergarten_aba');
+            $username = env('DB_USERNAME', 'postgres');
+            $password = env('DB_PASSWORD', '');
+            $sslmode = filter_var(env('DB_SSL', false), FILTER_VALIDATE_BOOLEAN) ? 'require' : 'prefer';
+
+            if (is_string($databaseUrl) && trim($databaseUrl) !== '') {
+                $parsed = parse_url(trim($databaseUrl));
+                if (is_array($parsed)) {
+                    if (!empty($parsed['host'])) {
+                        $host = $parsed['host'];
+                    }
+                    if (!empty($parsed['port'])) {
+                        $port = (string) $parsed['port'];
+                    }
+                    if (!empty($parsed['path'])) {
+                        $pathDb = ltrim($parsed['path'], '/');
+                        if ($pathDb !== '') {
+                            $database = urldecode($pathDb);
+                        }
+                    }
+                    if (array_key_exists('user', $parsed)) {
+                        $username = urldecode((string) $parsed['user']);
+                    }
+                    if (array_key_exists('pass', $parsed)) {
+                        $password = urldecode((string) $parsed['pass']);
+                    }
+                    if (!empty($parsed['query'])) {
+                        parse_str($parsed['query'], $queryParams);
+                        $urlSslMode = strtolower((string) ($queryParams['sslmode'] ?? ''));
+                        $urlSsl = strtolower((string) ($queryParams['ssl'] ?? ''));
+                        if (in_array($urlSslMode, ['require', 'verify-full', 'verify-ca'], true)
+                            || in_array($urlSsl, ['true', '1'], true)
+                        ) {
+                            $sslmode = 'require';
+                        }
+                    }
+                }
+            }
+
+            return [
+                'driver' => 'pgsql',
+                'url' => null,
+                'host' => $host,
+                'port' => $port,
+                'database' => $database,
+                'username' => $username,
+                'password' => $password,
+                'charset' => env('DB_CHARSET', 'utf8'),
+                'prefix' => '',
+                'prefix_indexes' => true,
+                'search_path' => 'public',
+                'sslmode' => $sslmode,
+            ];
+        })(),
 
         'sqlsrv' => [
             'driver' => 'sqlsrv',
