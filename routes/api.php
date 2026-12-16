@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\HealthController;
 use App\Http\Controllers\Api\MediaController;
+use App\Http\Controllers\Api\NewsController;
 use App\Http\Controllers\Api\SiteContentController;
 use Illuminate\Support\Facades\Route;
 
@@ -22,8 +23,16 @@ Route::get('/site-content', [SiteContentController::class, 'getPublicSiteContent
 Route::get('/gallery', [SiteContentController::class, 'getPublicGallery']);
 Route::get('/achievements', [SiteContentController::class, 'getPublicAchievements']);
 
+// Public news endpoints
+Route::get('/news', [NewsController::class, 'listPublicNews']);
+Route::get('/news/{slug}', [NewsController::class, 'getPublicNewsBySlug']);
+
 Route::prefix('admin')->middleware('jwt.admin:admin')->group(function () {
     Route::get('/site-content', [SiteContentController::class, 'getAdminSiteContent']);
+    Route::get('/news', [NewsController::class, 'listAdminNews']);
+    Route::post('/news', [NewsController::class, 'createArticle']);
+    Route::put('/news/{id}', [NewsController::class, 'updateArticle']);
+    Route::delete('/news/{id}', [NewsController::class, 'deleteArticle']);
 
     Route::middleware('pg.ratelimit:admin-cms')->group(function () {
         Route::post('/media', [MediaController::class, 'store']);
