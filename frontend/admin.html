@@ -1,0 +1,2089 @@
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Admin Sekolah | Bustanul Athfal Aisyiyah Pacitan</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Panel Admin Tata Usaha dan Kepala Sekolah Bustanul Athfal Aisyiyah Pacitan berbasis AdminLTE 4 untuk pengelolaan PPDB, berita sekolah, dan pesan kontak.">
+  <meta name="theme-color" content="#15803D">
+  <meta name="supported-color-schemes" content="light dark">
+  <link rel="icon" type="image/png" href="/assets/favicon/favicon.png">
+
+  <!-- AdminLTE v4.10.4 Theme Init (no-flash, defaults to light unless user picks dark) -->
+  <script>
+    (() => {
+      'use strict';
+      const root = document.documentElement;
+      const STORAGE_KEY = 'lte-theme';
+      let stored = null;
+      try {
+        stored = localStorage.getItem(STORAGE_KEY);
+      } catch (err) {
+        // Ignore storage errors safely
+      }
+      const resolved = stored === 'dark' || stored === 'light' ? stored : 'light';
+      root.setAttribute('data-bs-theme', resolved);
+      root.style.colorScheme = resolved;
+      if (resolved !== 'light') {
+        root.setAttribute('data-lte-theme-resolved', '');
+      }
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- AdminLTE v4.10.4 (includes Bootstrap 5) + BA Aisyiyah Theme & A4 Print -->
+  <link rel="stylesheet" href="/assets/vendor/adminlte/adminlte.min.css">
+  <link rel="stylesheet" href="/assets/css/admin-lte-theme.css">
+</head>
+<body data-page="admin" class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+  <a href="#main" class="skip-link">Lewati ke konten utama</a>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: AdminLTE v4.10.4 Login Page                                   -->
+  <!-- ===================================================================== -->
+  <section id="admin-login-section" class="admin-login-wrapper" aria-labelledby="admin-login-heading">
+    <div class="login-box">
+      <div class="card card-outline card-success shadow-sm">
+        <div class="card-header text-center py-3">
+          <a href="/index.html" class="d-inline-flex align-items-center justify-content-center gap-2 text-decoration-none link-body-emphasis">
+            <img src="/assets/images/logo/logo-aisyiyah.png" alt="Logo Bustanul Athfal Aisyiyah Pacitan" width="44" height="42" class="login-school-logo">
+            <div class="text-start">
+              <span class="login-brand-title d-block fs-5 fw-bold lh-sm">BA 'Aisyiyah Pacitan</span>
+              <span class="d-block small text-success fw-semibold">Tata Usaha Sekolah</span>
+            </div>
+          </a>
+        </div>
+
+        <div class="card-body login-card-body p-4">
+          <h2 id="admin-login-heading" class="h5 fw-bold text-center mb-1">Masuk Panel Tata Usaha</h2>
+          <p class="text-body-secondary small text-center mb-4">
+            Kelola pendaftaran PPDB, berita sekolah, pesan kontak, dan tampilan website.
+          </p>
+
+          <div id="admin-login-alert" role="alert" class="alert alert-danger py-2 px-3 small mb-3" hidden></div>
+
+          <form id="admin-login-form" novalidate>
+            <div class="mb-3">
+              <label for="admin-identifier" class="form-label fw-semibold small">Username atau Email <span class="text-danger" aria-hidden="true">*</span></label>
+              <div class="input-group">
+                <span class="input-group-text" aria-hidden="true">
+                  <i data-lucide="user" class="lucide-icon"></i>
+                </span>
+                <input
+                  id="admin-identifier"
+                  name="identifier"
+                  type="text"
+                  autocomplete="username"
+                  class="form-control"
+                  placeholder="Masukkan username atau email"
+                  required
+                  aria-describedby="err-admin-identifier"
+                >
+              </div>
+              <p id="err-admin-identifier" class="form-error" hidden></p>
+            </div>
+
+            <div class="mb-4">
+              <label for="admin-password" class="form-label fw-semibold small">Password <span class="text-danger" aria-hidden="true">*</span></label>
+              <div class="input-group">
+                <span class="input-group-text" aria-hidden="true">
+                  <i data-lucide="lock" class="lucide-icon"></i>
+                </span>
+                <input
+                  id="admin-password"
+                  name="password"
+                  type="password"
+                  autocomplete="current-password"
+                  class="form-control"
+                  placeholder="Masukkan password"
+                  required
+                  aria-describedby="err-admin-password"
+                >
+                <button
+                  type="button"
+                  id="admin-password-toggle"
+                  class="btn btn-outline-secondary admin-icon-btn"
+                  aria-label="Tampilkan password"
+                  aria-pressed="false"
+                >
+                  <i data-lucide="eye" class="lucide-icon" aria-hidden="true"></i>
+                </button>
+              </div>
+              <p id="err-admin-password" class="form-error" hidden></p>
+            </div>
+
+            <div class="d-grid gap-2">
+              <button type="submit" id="admin-login-submit" class="btn btn-success fw-semibold">
+                <i data-lucide="log-in" class="lucide-icon" aria-hidden="true"></i>
+                <span>Masuk ke Dashboard</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card-footer text-center py-2 bg-body-tertiary">
+          <a href="/index.html" class="btn btn-link btn-sm text-decoration-none text-body-secondary">
+            <i data-lucide="arrow-left" class="lucide-icon" aria-hidden="true"></i>
+            <span>Kembali ke Website Sekolah</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: AdminLTE v4.10.4 Authenticated Dashboard Wrapper              -->
+  <!-- ===================================================================== -->
+  <div id="admin-dashboard-section" class="app-wrapper" hidden>
+    <!-- Top Navbar -->
+    <nav class="app-header navbar navbar-expand bg-body border-bottom">
+      <div class="container-fluid">
+        <!-- Start Navbar Links -->
+        <ul class="navbar-nav align-items-center">
+          <li class="nav-item">
+            <a class="nav-link px-2" data-lte-toggle="sidebar" href="#" role="button" aria-label="Buka atau tutup navigasi samping">
+              <i data-lucide="menu" class="lucide-icon-lg" aria-hidden="true"></i>
+            </a>
+          </li>
+          <li class="nav-item d-none d-sm-inline-block">
+            <a href="/index.html" class="nav-link">
+              <i data-lucide="external-link" class="lucide-icon" aria-hidden="true"></i>
+              <span>Lihat Website</span>
+            </a>
+          </li>
+        </ul>
+
+        <!-- End Navbar Links -->
+        <ul class="navbar-nav ms-auto align-items-center gap-1">
+          <!-- Fullscreen Toggle -->
+          <li class="nav-item d-none d-md-inline-block">
+            <a class="nav-link px-2" href="#" data-lte-toggle="fullscreen" aria-label="Mode layar penuh">
+              <i data-lte-icon="maximize" data-lucide="maximize-2" class="lucide-icon" aria-hidden="true"></i>
+              <i data-lte-icon="minimize" data-lucide="minimize-2" class="lucide-icon d-none" aria-hidden="true"></i>
+            </a>
+          </li>
+
+          <!-- Color Mode Toggle (AdminLTE 4 ColorMode module) -->
+          <li class="nav-item dropdown">
+            <a
+              class="nav-link px-2 dropdown-toggle"
+              href="#"
+              id="bd-theme"
+              role="button"
+              aria-label="Ubah tema tampilan"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+            >
+              <i data-lucide="sun" data-lte-theme-icon="light" class="lucide-icon" aria-hidden="true"></i>
+              <i data-lucide="moon" data-lte-theme-icon="dark" class="lucide-icon d-none" aria-hidden="true"></i>
+              <i data-lucide="monitor" data-lte-theme-icon="auto" class="lucide-icon d-none" aria-hidden="true"></i>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="bd-theme">
+              <li>
+                <button type="button" class="dropdown-item d-flex align-items-center gap-2 active" data-bs-theme-value="light" aria-pressed="true">
+                  <i data-lucide="sun" class="lucide-icon" aria-hidden="true"></i>
+                  <span>Terang</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="dropdown-item d-flex align-items-center gap-2" data-bs-theme-value="dark" aria-pressed="false">
+                  <i data-lucide="moon" class="lucide-icon" aria-hidden="true"></i>
+                  <span>Gelap</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="dropdown-item d-flex align-items-center gap-2" data-bs-theme-value="auto" aria-pressed="false">
+                  <i data-lucide="monitor" class="lucide-icon" aria-hidden="true"></i>
+                  <span>Otomatis</span>
+                </button>
+              </li>
+            </ul>
+          </li>
+
+          <!-- Active Admin Badge + Logout -->
+          <li id="admin-user-bar" class="nav-item d-flex align-items-center gap-2 ms-1" hidden>
+            <span id="admin-user-badge" class="badge text-bg-success py-2 px-3 d-none d-md-inline-block text-truncate" style="max-width: 14rem;">Admin TU</span>
+            <button type="button" id="admin-logout-btn" class="btn btn-outline-danger btn-sm">
+              <i data-lucide="log-out" class="lucide-icon" aria-hidden="true"></i>
+              <span>Keluar</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Left Sidebar -->
+    <aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark">
+      <div class="sidebar-brand">
+        <a href="/admin" class="brand-link">
+          <img src="/assets/images/logo/logo-aisyiyah.png" alt="Logo BA Aisyiyah Pacitan" class="brand-image shadow-sm">
+          <span class="brand-text fw-semibold">BA 'Aisyiyah</span>
+        </a>
+      </div>
+
+      <div class="sidebar-wrapper">
+        <nav class="mt-2" aria-label="Navigasi utama admin">
+          <ul class="nav sidebar-menu flex-column" id="admin-sidebar-menu" role="tablist" aria-orientation="vertical" aria-label="Menu pengelolaan admin">
+            <li class="nav-header">MENU PENGELOLAAN</li>
+
+            <li class="nav-item" role="presentation">
+              <button
+                type="button"
+                role="tab"
+                id="tab-btn-ppdb"
+                aria-selected="true"
+                aria-controls="panel-ppdb"
+                data-admin-tab="ppdb"
+                class="nav-link active w-100 text-start border-0 bg-transparent"
+              >
+                <i data-lucide="clipboard-list" class="nav-icon" aria-hidden="true"></i>
+                <p>
+                  <span>Pendaftaran PPDB</span>
+                  <span id="sidebar-badge-ppdb" class="badge text-bg-info rounded-pill" hidden>0</span>
+                </p>
+              </button>
+            </li>
+
+            <li class="nav-item" role="presentation">
+              <button
+                type="button"
+                role="tab"
+                id="tab-btn-payments"
+                aria-selected="false"
+                aria-controls="panel-payments"
+                data-admin-tab="payments"
+                tabindex="-1"
+                class="nav-link w-100 text-start border-0 bg-transparent"
+              >
+                <i data-lucide="receipt" class="nav-icon" aria-hidden="true"></i>
+                <p>
+                  <span>Verifikasi Pembayaran</span>
+                  <span id="sidebar-badge-payments" class="badge text-bg-warning rounded-pill" hidden>0</span>
+                </p>
+              </button>
+            </li>
+
+            <li class="nav-item" role="presentation">
+              <button
+                type="button"
+                role="tab"
+                id="tab-btn-news"
+                aria-selected="false"
+                aria-controls="panel-news"
+                data-admin-tab="news"
+                tabindex="-1"
+                class="nav-link w-100 text-start border-0 bg-transparent"
+              >
+                <i data-lucide="newspaper" class="nav-icon" aria-hidden="true"></i>
+                <p>
+                  <span>Berita &amp; Pengumuman</span>
+                  <span id="sidebar-badge-news" class="badge text-bg-secondary rounded-pill" hidden>0</span>
+                </p>
+              </button>
+            </li>
+
+            <li class="nav-item" role="presentation">
+              <button
+                type="button"
+                role="tab"
+                id="tab-btn-contacts"
+                aria-selected="false"
+                aria-controls="panel-contacts"
+                data-admin-tab="contacts"
+                tabindex="-1"
+                class="nav-link w-100 text-start border-0 bg-transparent"
+              >
+                <i data-lucide="mail" class="nav-icon" aria-hidden="true"></i>
+                <p>
+                  <span>Pesan Kontak</span>
+                  <span id="sidebar-badge-contacts" class="badge text-bg-warning rounded-pill" hidden>0</span>
+                </p>
+              </button>
+            </li>
+
+            <li class="nav-item" role="presentation">
+              <button
+                type="button"
+                role="tab"
+                id="tab-btn-appearance"
+                aria-selected="false"
+                aria-controls="panel-appearance"
+                data-admin-tab="appearance"
+                tabindex="-1"
+                class="nav-link w-100 text-start border-0 bg-transparent"
+              >
+                <i data-lucide="image" class="nav-icon" aria-hidden="true"></i>
+                <p>
+                  <span>Tampilan &amp; Foto</span>
+                </p>
+              </button>
+            </li>
+
+            <li class="nav-header mt-3">HALAMAN PUBLIK</li>
+
+            <li class="nav-item">
+              <a href="/index.html" class="nav-link">
+                <i data-lucide="home" class="nav-icon" aria-hidden="true"></i>
+                <p><span>Beranda Sekolah</span></p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="/ppdb.html" class="nav-link">
+                <i data-lucide="file-plus" class="nav-icon" aria-hidden="true"></i>
+                <p><span>Formulir PPDB</span></p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="/berita.html" class="nav-link">
+                <i data-lucide="globe" class="nav-icon" aria-hidden="true"></i>
+                <p><span>Daftar Berita</span></p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="/prestasi.html" class="nav-link">
+                <i data-lucide="trophy" class="nav-icon" aria-hidden="true"></i>
+                <p><span>Prestasi Sekolah</span></p>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main id="main" class="app-main">
+      <!-- Content Header -->
+      <div class="app-content-header">
+        <div class="container-fluid">
+          <div class="row align-items-center g-2">
+            <div class="col-sm-6">
+              <h1 id="admin-page-heading" class="mb-0 fs-4 fw-bold">Panel Admin Sekolah</h1>
+            </div>
+            <div class="col-sm-6">
+              <nav aria-label="Breadcrumb">
+                <ol class="breadcrumb float-sm-end mb-0 small">
+                  <li class="breadcrumb-item"><a href="/index.html" class="text-decoration-none">BA 'Aisyiyah</a></li>
+                  <li id="admin-breadcrumb-active" class="breadcrumb-item active" aria-current="page">Pendaftaran PPDB</li>
+                </ol>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Content Body -->
+      <div class="app-content">
+        <div class="container-fluid">
+          <!-- =============================================================== -->
+          <!-- PANEL 1: PENDAFTARAN PPDB                                       -->
+          <!-- =============================================================== -->
+          <section id="panel-ppdb" role="tabpanel" aria-labelledby="tab-btn-ppdb">
+            <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2 mb-3">
+              <div>
+                <h2 class="h5 fw-bold mb-1">Data Pendaftaran PPDB 2026/2027</h2>
+                <p class="text-body-secondary small mb-0">Pantau formulir masuk, periksa dokumen, ubah status verifikasi, cetak formulir A4, atau ekspor rekap CSV.</p>
+              </div>
+              <div class="d-flex flex-wrap gap-2">
+                <button type="button" id="ppdb-refresh-btn" class="btn btn-outline-secondary btn-sm">
+                  <i data-lucide="refresh-cw" class="lucide-icon" aria-hidden="true"></i>
+                  <span>Muat Ulang</span>
+                </button>
+                <button type="button" id="ppdb-export-csv-btn" class="btn btn-success btn-sm">
+                  <i data-lucide="download" class="lucide-icon" aria-hidden="true"></i>
+                  <span>Ekspor CSV</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 5 AdminLTE Small-Box KPI Cards -->
+            <div id="ppdb-stats-grid" class="row g-3 mb-4">
+              <div class="col-6 col-md-4 col-xl-fifth">
+                <div class="small-box text-bg-primary mb-0">
+                  <div class="inner">
+                    <div id="stat-ppdb-total" class="small-box-value">0</div>
+                    <p>Total Pendaftar</p>
+                  </div>
+                  <i data-lucide="users" class="small-box-icon" aria-hidden="true"></i>
+                </div>
+              </div>
+              <div class="col-6 col-md-4 col-xl-fifth">
+                <div class="small-box text-bg-info mb-0">
+                  <div class="inner">
+                    <div id="stat-ppdb-baru" class="small-box-value">0</div>
+                    <p>Baru Masuk</p>
+                  </div>
+                  <i data-lucide="inbox" class="small-box-icon" aria-hidden="true"></i>
+                </div>
+              </div>
+              <div class="col-6 col-md-4 col-xl-fifth">
+                <div class="small-box text-bg-warning mb-0">
+                  <div class="inner">
+                    <div id="stat-ppdb-verifikasi" class="small-box-value">0</div>
+                    <p>Verifikasi</p>
+                  </div>
+                  <i data-lucide="clock" class="small-box-icon" aria-hidden="true"></i>
+                </div>
+              </div>
+              <div class="col-6 col-md-6 col-xl-fifth">
+                <div class="small-box text-bg-success mb-0">
+                  <div class="inner">
+                    <div id="stat-ppdb-diterima" class="small-box-value">0</div>
+                    <p>Diterima</p>
+                  </div>
+                  <i data-lucide="check-circle-2" class="small-box-icon" aria-hidden="true"></i>
+                </div>
+              </div>
+              <div class="col-12 col-md-6 col-xl-fifth">
+                <div class="small-box text-bg-danger mb-0">
+                  <div class="inner">
+                    <div id="stat-ppdb-ditolak" class="small-box-value">0</div>
+                    <p>Ditolak</p>
+                  </div>
+                  <i data-lucide="x-circle" class="small-box-icon" aria-hidden="true"></i>
+                </div>
+              </div>
+            </div>
+
+            <!-- Filter Toolbar Card -->
+            <div class="card card-outline card-success mb-4">
+              <div class="card-body">
+                <div class="row g-3 align-items-end">
+                  <div class="col-12 col-md-6 col-xl-3">
+                    <label for="ppdb-search" class="form-label small fw-semibold mb-1">Cari Pendaftar</label>
+                    <input id="ppdb-search" type="search" class="form-control" placeholder="Kode, nama anak, NIK, WA, orang tua...">
+                  </div>
+                  <div class="col-6 col-md-3 col-xl-2">
+                    <label for="ppdb-filter-status" class="form-label small fw-semibold mb-1">Status</label>
+                    <select id="ppdb-filter-status" class="form-select">
+                      <option value="">Semua Status</option>
+                      <option value="baru">Baru</option>
+                      <option value="verifikasi">Verifikasi</option>
+                      <option value="diterima">Diterima</option>
+                      <option value="ditolak">Ditolak</option>
+                    </select>
+                  </div>
+                  <div class="col-6 col-md-3 col-xl-3">
+                    <label for="ppdb-filter-kelompok" class="form-label small fw-semibold mb-1">Kelompok</label>
+                    <select id="ppdb-filter-kelompok" class="form-select">
+                      <option value="">Semua Kelompok</option>
+                      <option value="kelompok-a">Kelompok A</option>
+                      <option value="kelompok-b">Kelompok B</option>
+                    </select>
+                  </div>
+                  <div class="col-12 col-md-6 col-xl-2">
+                    <label for="ppdb-filter-program" class="form-label small fw-semibold mb-1">Program</label>
+                    <select id="ppdb-filter-program" class="form-select">
+                      <option value="">Semua Program</option>
+                      <option value="Reguler">Reguler</option>
+                      <option value="Full Day + MBG">Full Day + MBG</option>
+                      <option value="Full Day Non MBG">Full Day Non MBG</option>
+                      <option value="Full Day">Semua Full Day</option>
+                    </select>
+                  </div>
+                  <div class="col-12 col-md-6 col-xl-2 d-grid">
+                    <button type="button" id="ppdb-reset-filter-btn" class="btn btn-outline-secondary">Reset Filter</button>
+                  </div>
+                </div>
+                <p id="ppdb-count-info" class="small text-body-secondary fw-medium mt-3 mb-0" aria-live="polite">Memuat data pendaftaran...</p>
+              </div>
+            </div>
+
+            <!-- PPDB States & Data Table -->
+            <div id="ppdb-loading" class="card mb-4" hidden>
+              <div class="card-body text-center py-5 text-body-secondary">
+                <div class="spinner-border spinner-border-sm text-success me-2" role="status" aria-hidden="true"></div>
+                <span>Memuat daftar pendaftaran PPDB...</span>
+              </div>
+            </div>
+
+            <div id="ppdb-error" role="alert" class="card border-danger mb-4" hidden>
+              <div class="card-body text-center py-5">
+                <i data-lucide="alert-triangle" class="lucide-icon-lg text-danger mb-2" aria-hidden="true"></i>
+                <h3 class="h6 fw-bold">Gagal memuat data PPDB</h3>
+                <p id="ppdb-error-msg" class="small text-body-secondary mb-3"></p>
+                <button type="button" id="ppdb-retry-btn" class="btn btn-success btn-sm">Coba Lagi</button>
+              </div>
+            </div>
+
+            <div id="ppdb-empty" class="card mb-4" hidden>
+              <div class="card-body text-center py-5">
+                <i data-lucide="inbox" class="lucide-icon-lg text-success mb-2" aria-hidden="true"></i>
+                <h3 class="h6 fw-bold">Belum ada data pendaftaran</h3>
+                <p class="small text-body-secondary mb-0">Belum ada pendaftar yang sesuai dengan filter atau pencarian saat ini.</p>
+              </div>
+            </div>
+
+            <div id="ppdb-table-wrap" class="card mb-4" hidden>
+              <div class="card-body p-0">
+                <div class="table-responsive">
+                  <table class="table table-hover table-striped align-middle mb-0" style="min-width: 820px;">
+                    <thead class="table-light">
+                      <tr class="small text-uppercase">
+                        <th class="ps-3">Kode</th>
+                        <th>Nama Anak &amp; NIK</th>
+                        <th>Kelompok &amp; Program</th>
+                        <th>Orang Tua / WA</th>
+                        <th>Status</th>
+                        <th>Tanggal</th>
+                        <th class="text-end pe-3">Aksi</th>
+                      </tr>
+                    </thead>
+                    <tbody id="ppdb-table-body"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <nav id="ppdb-pagination" aria-label="Navigasi halaman pendaftaran PPDB" class="mb-4"></nav>
+          </section>
+
+          <!-- =============================================================== -->
+          <!-- PANEL 1B: VERIFIKASI PEMBAYARAN PPDB (TAHAP 1 -> TAHAP 2)       -->
+          <!-- =============================================================== -->
+          <section id="panel-payments" role="tabpanel" aria-labelledby="tab-btn-payments" hidden>
+            <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2 mb-3">
+              <div>
+                <h2 class="h5 fw-bold mb-1">Verifikasi Pembayaran PPDB (ACC Tahap 1)</h2>
+                <p class="text-body-secondary small mb-0">Periksa bukti transfer dari orang tua. Klik <strong>ACC / Setujui</strong> agar formulir pendaftaran Tahap 2 otomatis terbuka bagi wali murid.</p>
+              </div>
+              <div class="d-flex flex-wrap gap-2">
+                <button type="button" id="payments-refresh-btn" class="btn btn-outline-secondary btn-sm">
+                  <i data-lucide="refresh-cw" class="lucide-icon" aria-hidden="true"></i>
+                  <span>Muat Ulang</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 4 Summary KPI Cards -->
+            <div class="row g-3 mb-4">
+              <div class="col-6 col-lg-3">
+                <div class="small-box text-bg-primary mb-0">
+                  <div class="inner">
+                    <div id="stat-pay-total" class="small-box-value">0</div>
+                    <p>Total Bukti Masuk</p>
+                  </div>
+                  <i data-lucide="receipt" class="small-box-icon" aria-hidden="true"></i>
+                </div>
+              </div>
+              <div class="col-6 col-lg-3">
+                <div class="small-box text-bg-warning mb-0">
+                  <div class="inner">
+                    <div id="stat-pay-menunggu" class="small-box-value">0</div>
+                    <p>Menunggu ACC</p>
+                  </div>
+                  <i data-lucide="clock" class="small-box-icon" aria-hidden="true"></i>
+                </div>
+              </div>
+              <div class="col-6 col-lg-3">
+                <div class="small-box text-bg-success mb-0">
+                  <div class="inner">
+                    <div id="stat-pay-disetujui" class="small-box-value">0</div>
+                    <p>Disetujui (ACC)</p>
+                  </div>
+                  <i data-lucide="check-circle-2" class="small-box-icon" aria-hidden="true"></i>
+                </div>
+              </div>
+              <div class="col-6 col-lg-3">
+                <div class="small-box text-bg-danger mb-0">
+                  <div class="inner">
+                    <div id="stat-pay-ditolak" class="small-box-value">0</div>
+                    <p>Ditolak</p>
+                  </div>
+                  <i data-lucide="x-circle" class="small-box-icon" aria-hidden="true"></i>
+                </div>
+              </div>
+            </div>
+
+            <!-- Filter Toolbar -->
+            <div class="card card-outline card-warning mb-4">
+              <div class="card-body">
+                <div class="row g-3 align-items-end">
+                  <div class="col-12 col-md-6 col-xl-5">
+                    <label for="payments-search" class="form-label small fw-semibold mb-1">Cari Bukti Pembayaran</label>
+                    <input id="payments-search" type="search" class="form-control" placeholder="Kode PAY-2026-..., nama anak, orang tua, nomor WA, saluran...">
+                  </div>
+                  <div class="col-12 col-sm-6 col-md-3 col-xl-4">
+                    <label for="payments-filter-status" class="form-label small fw-semibold mb-1">Status Verifikasi</label>
+                    <select id="payments-filter-status" class="form-select">
+                      <option value="">Semua Status</option>
+                      <option value="menunggu">Menunggu ACC Admin</option>
+                      <option value="disetujui">Disetujui (ACC)</option>
+                      <option value="ditolak">Ditolak</option>
+                    </select>
+                  </div>
+                  <div class="col-12 col-sm-6 col-md-3 col-xl-3 d-grid">
+                    <button type="button" id="payments-reset-filter-btn" class="btn btn-outline-secondary">Reset Filter</button>
+                  </div>
+                </div>
+                <p id="payments-count-info" class="small text-body-secondary fw-medium mt-3 mb-0" aria-live="polite">Memuat data verifikasi pembayaran...</p>
+              </div>
+            </div>
+
+            <!-- States & Table -->
+            <div id="payments-loading" class="card mb-4" hidden>
+              <div class="card-body text-center py-5 text-body-secondary">
+                <div class="spinner-border spinner-border-sm text-warning me-2" role="status" aria-hidden="true"></div>
+                <span>Memuat daftar verifikasi pembayaran...</span>
+              </div>
+            </div>
+
+            <div id="payments-error" role="alert" class="card border-danger mb-4" hidden>
+              <div class="card-body text-center py-5">
+                <i data-lucide="alert-triangle" class="lucide-icon-lg text-danger mb-2" aria-hidden="true"></i>
+                <h3 class="h6 fw-bold">Gagal memuat data verifikasi pembayaran</h3>
+                <p id="payments-error-msg" class="small text-body-secondary mb-3"></p>
+                <button type="button" id="payments-retry-btn" class="btn btn-success btn-sm">Coba Lagi</button>
+              </div>
+            </div>
+
+            <div id="payments-empty" class="card mb-4" hidden>
+              <div class="card-body text-center py-5">
+                <i data-lucide="receipt" class="lucide-icon-lg text-warning mb-2" aria-hidden="true"></i>
+                <h3 class="h6 fw-bold">Belum ada bukti pembayaran masuk</h3>
+                <p class="small text-body-secondary mb-0">Bukti pembayaran yang diunggah orang tua di Tahap 1 PPDB akan muncul di sini untuk diverifikasi.</p>
+              </div>
+            </div>
+
+            <div id="payments-table-wrap" class="card mb-4" hidden>
+              <div class="card-body p-0">
+                <div class="table-responsive">
+                  <table class="table table-hover table-striped align-middle mb-0" style="min-width: 860px;">
+                    <thead class="table-light">
+                      <tr class="small text-uppercase">
+                        <th class="ps-3">Kode Bayar</th>
+                        <th>Calon Siswa &amp; Orang Tua</th>
+                        <th>Skema &amp; Saluran</th>
+                        <th>Status &amp; Tahap 2</th>
+                        <th>Tanggal Kirim</th>
+                        <th class="text-end pe-3">Aksi</th>
+                      </tr>
+                    </thead>
+                    <tbody id="payments-table-body"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <nav id="payments-pagination" aria-label="Navigasi halaman verifikasi pembayaran" class="mb-4"></nav>
+          </section>
+
+          <!-- =============================================================== -->
+          <!-- PANEL 2: BERITA & PENGUMUMAN                                    -->
+          <!-- =============================================================== -->
+          <section id="panel-news" role="tabpanel" aria-labelledby="tab-btn-news" hidden>
+            <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2 mb-3">
+              <div>
+                <h2 class="h5 fw-bold mb-1">Manajemen Berita &amp; Pengumuman</h2>
+                <p class="text-body-secondary small mb-0">Buat artikel baru, perbarui konten kegiatan sekolah, atur status terbit atau artikel pilihan.</p>
+              </div>
+              <div class="d-flex flex-wrap gap-2">
+                <button type="button" id="admin-news-refresh-btn" class="btn btn-outline-secondary btn-sm">
+                  <i data-lucide="refresh-cw" class="lucide-icon" aria-hidden="true"></i>
+                  <span>Muat Ulang</span>
+                </button>
+                <button type="button" id="news-create-btn" class="btn btn-success btn-sm">
+                  <i data-lucide="plus" class="lucide-icon" aria-hidden="true"></i>
+                  <span>Tambah Artikel</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="card card-outline card-success mb-4">
+              <div class="card-body">
+                <div class="row g-3 align-items-end">
+                  <div class="col-12 col-md-6">
+                    <label for="admin-news-search" class="form-label small fw-semibold mb-1">Cari Artikel</label>
+                    <input id="admin-news-search" type="search" class="form-control" placeholder="Judul, ringkasan, penulis, atau slug...">
+                  </div>
+                  <div class="col-6 col-md-3">
+                    <label for="admin-news-category" class="form-label small fw-semibold mb-1">Kategori</label>
+                    <select id="admin-news-category" class="form-select">
+                      <option value="Semua">Semua Kategori</option>
+                      <option value="Kegiatan">Kegiatan</option>
+                      <option value="Pengumuman">Pengumuman</option>
+                      <option value="Parenting">Parenting</option>
+                      <option value="Prestasi">Prestasi</option>
+                    </select>
+                  </div>
+                  <div class="col-6 col-md-3">
+                    <label for="admin-news-status" class="form-label small fw-semibold mb-1">Status Terbit</label>
+                    <select id="admin-news-status" class="form-select">
+                      <option value="">Semua</option>
+                      <option value="published">Terbit</option>
+                      <option value="draft">Draft</option>
+                    </select>
+                  </div>
+                </div>
+                <p id="admin-news-count-info" class="small text-body-secondary fw-medium mt-3 mb-0" aria-live="polite">Memuat daftar artikel...</p>
+              </div>
+            </div>
+
+            <div id="admin-news-loading" class="card mb-4" hidden>
+              <div class="card-body text-center py-5 text-body-secondary">
+                <div class="spinner-border spinner-border-sm text-success me-2" role="status" aria-hidden="true"></div>
+                <span>Memuat daftar artikel berita...</span>
+              </div>
+            </div>
+
+            <div id="admin-news-error" role="alert" class="card border-danger mb-4" hidden>
+              <div class="card-body text-center py-5">
+                <i data-lucide="alert-triangle" class="lucide-icon-lg text-danger mb-2" aria-hidden="true"></i>
+                <h3 class="h6 fw-bold">Gagal memuat artikel berita</h3>
+                <p id="admin-news-error-msg" class="small text-body-secondary mb-3"></p>
+                <button type="button" id="admin-news-retry-btn" class="btn btn-success btn-sm">Coba Lagi</button>
+              </div>
+            </div>
+
+            <div id="admin-news-empty" class="card mb-4" hidden>
+              <div class="card-body text-center py-5">
+                <i data-lucide="file-text" class="lucide-icon-lg text-success mb-2" aria-hidden="true"></i>
+                <h3 class="h6 fw-bold">Belum ada artikel berita</h3>
+                <p class="small text-body-secondary mb-0">Tidak ada artikel yang sesuai filter saat ini.</p>
+              </div>
+            </div>
+
+            <div id="admin-news-table-wrap" class="card mb-4" hidden>
+              <div class="card-body p-0">
+                <div class="table-responsive">
+                  <table class="table table-hover table-striped align-middle mb-0" style="min-width: 740px;">
+                    <thead class="table-light">
+                      <tr class="small text-uppercase">
+                        <th class="ps-3">Judul</th>
+                        <th>Kategori</th>
+                        <th>Status</th>
+                        <th>Tanggal</th>
+                        <th class="text-end pe-3">Aksi</th>
+                      </tr>
+                    </thead>
+                    <tbody id="admin-news-table-body"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <nav id="admin-news-pagination" aria-label="Navigasi halaman berita admin" class="mb-4"></nav>
+          </section>
+
+          <!-- =============================================================== -->
+          <!-- PANEL 3: PESAN KONTAK                                           -->
+          <!-- =============================================================== -->
+          <section id="panel-contacts" role="tabpanel" aria-labelledby="tab-btn-contacts" hidden>
+            <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2 mb-3">
+              <div>
+                <h2 class="h5 fw-bold mb-1">Pesan Kontak Masuk</h2>
+                <p class="text-body-secondary small mb-0">Tinjau pesan dari pengunjung website, perbarui status tindak lanjut, atau balas via WhatsApp / Email.</p>
+              </div>
+              <button type="button" id="admin-contacts-refresh-btn" class="btn btn-outline-secondary btn-sm align-self-start align-self-sm-auto">
+                <i data-lucide="refresh-cw" class="lucide-icon" aria-hidden="true"></i>
+                <span>Muat Ulang</span>
+              </button>
+            </div>
+
+            <!-- 3 AdminLTE Info-Box Summary Cards -->
+            <div class="row g-3 mb-4">
+              <div class="col-12 col-sm-4">
+                <div class="info-box mb-0">
+                  <span class="info-box-icon text-bg-warning shadow-sm">
+                    <i data-lucide="mail-warning" class="lucide-icon-lg" aria-hidden="true"></i>
+                  </span>
+                  <div class="info-box-content">
+                    <span class="info-box-text">Belum Dibaca</span>
+                    <span id="contact-badge-belum" class="info-box-number">0</span>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-sm-4">
+                <div class="info-box mb-0">
+                  <span class="info-box-icon text-bg-info shadow-sm">
+                    <i data-lucide="mail-open" class="lucide-icon-lg" aria-hidden="true"></i>
+                  </span>
+                  <div class="info-box-content">
+                    <span class="info-box-text">Sudah Dibaca</span>
+                    <span id="contact-badge-sudah" class="info-box-number">0</span>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-sm-4">
+                <div class="info-box mb-0">
+                  <span class="info-box-icon text-bg-success shadow-sm">
+                    <i data-lucide="check-check" class="lucide-icon-lg" aria-hidden="true"></i>
+                  </span>
+                  <div class="info-box-content">
+                    <span class="info-box-text">Ditindaklanjuti</span>
+                    <span id="contact-badge-tindak" class="info-box-number">0</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card card-outline card-success mb-4">
+              <div class="card-body">
+                <div class="row g-3 align-items-center justify-content-between">
+                  <div class="col-12 col-lg-7">
+                    <div role="group" aria-label="Filter status pesan kontak" class="d-flex flex-wrap gap-2">
+                      <button type="button" data-contact-status="" aria-pressed="true" class="btn btn-success btn-sm">Semua</button>
+                      <button type="button" data-contact-status="belum_dibaca" aria-pressed="false" class="btn btn-outline-secondary btn-sm">Belum Dibaca</button>
+                      <button type="button" data-contact-status="sudah_dibaca" aria-pressed="false" class="btn btn-outline-secondary btn-sm">Sudah Dibaca</button>
+                      <button type="button" data-contact-status="ditindaklanjuti" aria-pressed="false" class="btn btn-outline-secondary btn-sm">Ditindaklanjuti</button>
+                    </div>
+                  </div>
+                  <div class="col-12 col-lg-5">
+                    <label for="admin-contacts-search" class="visually-hidden">Cari pesan kontak</label>
+                    <input id="admin-contacts-search" type="search" class="form-control" placeholder="Cari pengirim, kontak, topik, isi pesan...">
+                  </div>
+                </div>
+                <p id="admin-contacts-count-info" class="small text-body-secondary fw-medium mt-3 mb-0" aria-live="polite">Memuat pesan kontak...</p>
+              </div>
+            </div>
+
+            <div id="admin-contacts-loading" class="card mb-4" hidden>
+              <div class="card-body text-center py-5 text-body-secondary">
+                <div class="spinner-border spinner-border-sm text-success me-2" role="status" aria-hidden="true"></div>
+                <span>Memuat pesan kontak masuk...</span>
+              </div>
+            </div>
+
+            <div id="admin-contacts-error" role="alert" class="card border-danger mb-4" hidden>
+              <div class="card-body text-center py-5">
+                <i data-lucide="alert-triangle" class="lucide-icon-lg text-danger mb-2" aria-hidden="true"></i>
+                <h3 class="h6 fw-bold">Gagal memuat pesan kontak</h3>
+                <p id="admin-contacts-error-msg" class="small text-body-secondary mb-3"></p>
+                <button type="button" id="admin-contacts-retry-btn" class="btn btn-success btn-sm">Coba Lagi</button>
+              </div>
+            </div>
+
+            <div id="admin-contacts-empty" class="card mb-4" hidden>
+              <div class="card-body text-center py-5">
+                <i data-lucide="inbox" class="lucide-icon-lg text-success mb-2" aria-hidden="true"></i>
+                <h3 class="h6 fw-bold">Belum ada pesan kontak</h3>
+                <p class="small text-body-secondary mb-0">Belum ada pesan masuk yang cocok dengan filter saat ini.</p>
+              </div>
+            </div>
+
+            <div id="admin-contacts-list" class="d-flex flex-column gap-3 mb-4" hidden></div>
+
+            <nav id="admin-contacts-pagination" aria-label="Navigasi halaman pesan kontak" class="mb-4"></nav>
+          </section>
+
+          <!-- =============================================================== -->
+          <!-- PANEL 4: TAMPILAN & FOTO WEBSITE                                -->
+          <!-- =============================================================== -->
+          <section id="panel-appearance" role="tabpanel" aria-labelledby="tab-btn-appearance" hidden>
+            <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2 mb-3">
+              <div>
+                <h2 class="h5 fw-bold mb-1">Pengaturan Tampilan &amp; Foto Website</h2>
+                <p class="text-body-secondary small mb-0">Unggah dan atur foto Banner Utama, Sambutan Kepsek, Tentang Sekolah (2 Foto), Program Unggulan, Fasilitas, Galeri, Lorong, serta Prestasi langsung dari dashboard.</p>
+              </div>
+              <div class="d-flex flex-wrap gap-2 flex-shrink-0">
+                <button type="button" id="cms-refresh-btn" class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center gap-1 text-nowrap">
+                  <i data-lucide="refresh-cw" class="lucide-icon" aria-hidden="true"></i>
+                  <span>Muat Ulang</span>
+                </button>
+                <a href="/index.html" target="_blank" rel="noopener noreferrer" class="btn btn-outline-success btn-sm d-inline-flex align-items-center gap-1 text-nowrap">
+                  <i data-lucide="external-link" class="lucide-icon" aria-hidden="true"></i>
+                  <span>Lihat Beranda</span>
+                </a>
+              </div>
+            </div>
+
+            <div id="cms-loading" class="card mb-4" hidden>
+              <div class="card-body text-center py-5 text-body-secondary">
+                <div class="spinner-border spinner-border-sm text-success me-2" role="status" aria-hidden="true"></div>
+                <span>Memuat pengaturan tampilan dan foto...</span>
+              </div>
+            </div>
+
+            <div id="cms-error" role="alert" class="card border-danger mb-4" hidden>
+              <div class="card-body text-center py-5">
+                <i data-lucide="alert-triangle" class="lucide-icon-lg text-danger mb-2" aria-hidden="true"></i>
+                <h3 class="h6 fw-bold">Gagal memuat pengaturan tampilan</h3>
+                <p id="cms-error-msg" class="small text-body-secondary mb-3"></p>
+                <button type="button" id="cms-retry-btn" class="btn btn-success btn-sm">Coba Lagi</button>
+              </div>
+            </div>
+
+            <div id="cms-content-wrap" class="card card-success card-outline mb-4" hidden>
+              <div class="card-header p-0 border-bottom-0">
+                <div class="cms-tabs-shell">
+                  <button type="button" id="cms-tabs-prev" class="cms-tabs-scroll-btn" aria-label="Geser tab ke kiri">
+                    <i data-lucide="chevron-left" aria-hidden="true"></i>
+                  </button>
+                  <ul class="nav cms-subtabs flex-nowrap" id="cms-subtab-list" role="tablist">
+                    <li class="nav-item" role="presentation">
+                      <button type="button" id="cms-subtab-hero" data-cms-subtab="hero" role="tab" aria-selected="true" aria-controls="cms-pane-hero" class="nav-link active">
+                        <i data-lucide="images" class="lucide-icon" aria-hidden="true"></i>
+                        <span>Banner Utama</span>
+                      </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                      <button type="button" id="cms-subtab-principal" data-cms-subtab="principal" role="tab" aria-selected="false" aria-controls="cms-pane-principal" class="nav-link">
+                        <i data-lucide="user-round" class="lucide-icon" aria-hidden="true"></i>
+                        <span>Sambutan Kepsek</span>
+                      </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                      <button type="button" id="cms-subtab-about" data-cms-subtab="about" role="tab" aria-selected="false" aria-controls="cms-pane-about" class="nav-link">
+                        <i data-lucide="school" class="lucide-icon" aria-hidden="true"></i>
+                        <span>Tentang Sekolah</span>
+                      </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                      <button type="button" id="cms-subtab-programs" data-cms-subtab="programs" role="tab" aria-selected="false" aria-controls="cms-pane-programs" class="nav-link">
+                        <i data-lucide="sparkles" class="lucide-icon" aria-hidden="true"></i>
+                        <span>Program Unggulan</span>
+                      </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                      <button type="button" id="cms-subtab-teachers" data-cms-subtab="teachers" role="tab" aria-selected="false" aria-controls="cms-pane-teachers" class="nav-link">
+                        <i data-lucide="users" class="lucide-icon" aria-hidden="true"></i>
+                        <span>Tenaga Pendidik</span>
+                      </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                      <button type="button" id="cms-subtab-facilities" data-cms-subtab="facilities" role="tab" aria-selected="false" aria-controls="cms-pane-facilities" class="nav-link">
+                        <i data-lucide="building-2" class="lucide-icon" aria-hidden="true"></i>
+                        <span>Fasilitas Sekolah</span>
+                      </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                      <button type="button" id="cms-subtab-hallway" data-cms-subtab="hallway" role="tab" aria-selected="false" aria-controls="cms-pane-hallway" class="nav-link">
+                        <i data-lucide="door-open" class="lucide-icon" aria-hidden="true"></i>
+                        <span>Lorong &amp; Ruangan</span>
+                      </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                      <button type="button" id="cms-subtab-gallery" data-cms-subtab="gallery" role="tab" aria-selected="false" aria-controls="cms-pane-gallery" class="nav-link">
+                        <i data-lucide="camera" class="lucide-icon" aria-hidden="true"></i>
+                        <span>Galeri &amp; Kegiatan</span>
+                      </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                      <button type="button" id="cms-subtab-achievements" data-cms-subtab="achievements" role="tab" aria-selected="false" aria-controls="cms-pane-achievements" class="nav-link">
+                        <i data-lucide="trophy" class="lucide-icon" aria-hidden="true"></i>
+                        <span>Prestasi Sekolah</span>
+                      </button>
+                    </li>
+                  </ul>
+                  <button type="button" id="cms-tabs-next" class="cms-tabs-scroll-btn" aria-label="Geser tab ke kanan">
+                    <i data-lucide="chevron-right" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="card-body p-3 p-md-4">
+                <!-- SUBTAB 1: BANNER HERO -->
+                <div id="cms-pane-hero" data-cms-pane="hero" role="tabpanel" aria-labelledby="cms-subtab-hero">
+                  <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2 mb-3">
+                    <div>
+                      <h3 class="h6 fw-bold mb-1">Foto Slide Banner Utama</h3>
+                      <p class="small text-body-secondary mb-0">Slide berganti otomatis setiap 3 detik di bagian paling atas Beranda. Minimal 1 slide harus aktif.</p>
+                    </div>
+                    <button type="button" id="cms-add-hero-slide-btn" class="btn btn-success btn-sm d-inline-flex align-items-center gap-1 text-nowrap flex-shrink-0">
+                      <i data-lucide="plus" class="lucide-icon" aria-hidden="true"></i>
+                      <span>Tambah Slide Foto</span>
+                    </button>
+                  </div>
+
+                  <div id="cms-hero-slides-grid" class="row g-3 mb-4"></div>
+
+                  <hr class="my-4">
+
+                  <form id="cms-hero-text-form" novalidate>
+                    <h3 class="h6 fw-bold mb-3">Teks Utama Banner Hero</h3>
+                    <div id="cms-hero-form-alert" role="alert" class="alert alert-danger py-2 px-3 small mb-3" hidden></div>
+                    <div class="row g-3">
+                      <div class="col-12">
+                        <label for="cms-hero-heading" class="form-label small fw-semibold">Judul Utama Banner <span class="text-danger" aria-hidden="true">*</span></label>
+                        <input id="cms-hero-heading" name="heading" type="text" maxlength="180" class="form-control" required>
+                      </div>
+                      <div class="col-12">
+                        <label for="cms-hero-subtitle" class="form-label small fw-semibold">Deskripsi Singkat Banner <span class="text-danger" aria-hidden="true">*</span></label>
+                        <textarea id="cms-hero-subtitle" name="subtitle" rows="2" maxlength="500" class="form-control" required></textarea>
+                      </div>
+                      <div class="col-12 col-md-4">
+                        <label for="cms-hero-cta-primary" class="form-label small fw-semibold">Teks Tombol Utama <span class="text-danger" aria-hidden="true">*</span></label>
+                        <input id="cms-hero-cta-primary" name="primaryCtaLabel" type="text" maxlength="80" class="form-control" required>
+                      </div>
+                      <div class="col-12 col-md-4">
+                        <label for="cms-hero-cta-secondary" class="form-label small fw-semibold">Teks Tombol Kedua <span class="text-danger" aria-hidden="true">*</span></label>
+                        <input id="cms-hero-cta-secondary" name="secondaryCtaLabel" type="text" maxlength="80" class="form-control" required>
+                      </div>
+                      <div class="col-12 col-md-4">
+                        <label for="cms-hero-info-line" class="form-label small fw-semibold">Baris Info Usia <span class="text-danger" aria-hidden="true">*</span></label>
+                        <input id="cms-hero-info-line" name="infoLine" type="text" maxlength="120" class="form-control" required>
+                      </div>
+                    </div>
+                    <div class="mt-3 d-flex justify-content-end">
+                      <button type="submit" id="cms-hero-text-submit" class="btn btn-success btn-sm d-inline-flex align-items-center gap-1 text-nowrap">
+                        <i data-lucide="save" class="lucide-icon" aria-hidden="true"></i>
+                        <span>Simpan Teks Banner</span>
+                      </button>
+                    </div>
+                  </form>
+                </div>
+
+                <!-- SUBTAB 2: SAMBUTAN KEPALA SEKOLAH -->
+                <div id="cms-pane-principal" data-cms-pane="principal" role="tabpanel" aria-labelledby="cms-subtab-principal" hidden>
+                  <form id="cms-principal-form" novalidate>
+                    <div id="cms-principal-alert" role="alert" class="alert alert-danger py-2 px-3 small mb-3" hidden></div>
+                    <div class="row g-4 align-items-start">
+                      <div class="col-12 col-lg-4 text-center">
+                        <div id="cms-principal-preview" class="cms-portrait-preview mb-3">
+                          <i data-lucide="user-round" class="lucide-icon-lg text-secondary mb-2" aria-hidden="true"></i>
+                          <span class="small text-body-secondary px-2">Belum ada foto Kepala Sekolah</span>
+                        </div>
+                        <input id="cms-principal-file-input" type="file" accept="image/jpeg,image/png,image/webp" class="visually-hidden">
+                        <input id="cms-principal-photo-url" type="hidden" value="">
+                        <div class="d-flex flex-wrap justify-content-center gap-2">
+                          <button type="button" id="cms-principal-upload-btn" class="btn btn-success btn-sm d-inline-flex align-items-center gap-1 text-nowrap">
+                            <i data-lucide="upload" class="lucide-icon" aria-hidden="true"></i>
+                            <span>Unggah Foto Kepsek</span>
+                          </button>
+                          <button type="button" id="cms-principal-remove-photo-btn" class="btn btn-outline-danger btn-sm d-inline-flex align-items-center gap-1 text-nowrap" hidden>
+                            <i data-lucide="trash-2" class="lucide-icon" aria-hidden="true"></i>
+                            <span>Hapus Foto</span>
+                          </button>
+                        </div>
+                        <p id="cms-principal-upload-status" class="small text-body-secondary mt-2 mb-0">Format JPG, PNG, atau WebP (maks. 2 MB). Otomatis tampil di Beranda &amp; Profil.</p>
+                      </div>
+
+                      <div class="col-12 col-lg-8">
+                        <div class="row g-3">
+                          <div class="col-12 col-md-6">
+                            <label for="cms-principal-name" class="form-label small fw-semibold">Nama Kepala Sekolah <span class="text-danger" aria-hidden="true">*</span></label>
+                            <input id="cms-principal-name" name="name" type="text" maxlength="150" class="form-control" required>
+                          </div>
+                          <div class="col-12 col-md-6">
+                            <label for="cms-principal-role" class="form-label small fw-semibold">Jabatan <span class="text-danger" aria-hidden="true">*</span></label>
+                            <input id="cms-principal-role" name="role" type="text" maxlength="120" class="form-control" required>
+                          </div>
+                          <div class="col-12">
+                            <label for="cms-principal-heading" class="form-label small fw-semibold">Judul Sambutan <span class="text-danger" aria-hidden="true">*</span></label>
+                            <input id="cms-principal-heading" name="heading" type="text" maxlength="180" class="form-control" required>
+                          </div>
+                          <div class="col-12">
+                            <label for="cms-principal-salutation" class="form-label small fw-semibold">Salam Pembuka <span class="text-danger" aria-hidden="true">*</span></label>
+                            <input id="cms-principal-salutation" name="salutation" type="text" maxlength="140" class="form-control" required>
+                          </div>
+                          <div class="col-12">
+                            <label for="cms-principal-paragraphs" class="form-label small fw-semibold">Isi Sambutan <span class="text-danger" aria-hidden="true">*</span></label>
+                            <textarea id="cms-principal-paragraphs" name="paragraphs" rows="5" class="form-control" required></textarea>
+                            <div class="form-text">Pisahkan antar paragraf dengan baris baru (Enter).</div>
+                          </div>
+                        </div>
+                        <div class="mt-3 d-flex justify-content-end">
+                          <button type="submit" id="cms-principal-submit" class="btn btn-success btn-sm d-inline-flex align-items-center gap-1 text-nowrap">
+                            <i data-lucide="save" class="lucide-icon" aria-hidden="true"></i>
+                            <span>Simpan Sambutan</span>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </form>
+                </div>
+
+                <!-- SUBTAB 2B: TENTANG SEKOLAH (2 FOTO) -->
+                <div id="cms-pane-about" data-cms-pane="about" role="tabpanel" aria-labelledby="cms-subtab-about" hidden>
+                  <form id="cms-about-form" novalidate>
+                    <div class="mb-3">
+                      <h3 class="h6 fw-bold mb-1">Bagian Tentang Sekolah (2 Foto)</h3>
+                      <p class="small text-body-secondary mb-0">Atur 2 foto tampilan bertumpuk (Foto Utama di atas &amp; Foto Kedua di kanan bawah), judul, deskripsi, dan 3 poin nilai sekolah di halaman Beranda.</p>
+                    </div>
+                    <div id="cms-about-alert" role="alert" class="alert alert-danger py-2 px-3 small mb-3" hidden></div>
+
+                    <!-- 2 Foto Tentang Sekolah -->
+                    <div class="row g-3 mb-4">
+                      <div class="col-12 col-md-6">
+                        <div class="card h-100 border">
+                          <div class="card-body">
+                            <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                              <span class="badge text-bg-success">Foto 1 - Utama (Atas)</span>
+                              <button type="button" id="cms-about-upload-1-btn" class="btn btn-success btn-sm d-inline-flex align-items-center gap-1 text-nowrap flex-shrink-0">
+                                <i data-lucide="upload" class="lucide-icon" aria-hidden="true"></i>
+                                <span>Unggah Foto 1</span>
+                              </button>
+                            </div>
+                            <div id="cms-about-preview-1" class="cms-portrait-preview mb-2" style="aspect-ratio: 4/3; max-width: 100%;">
+                              <i data-lucide="image" class="lucide-icon-lg text-secondary mb-2" aria-hidden="true"></i>
+                              <span class="small text-body-secondary px-2">Belum ada Foto 1</span>
+                            </div>
+                            <input id="cms-about-file-1" type="file" accept="image/jpeg,image/png,image/webp" class="visually-hidden">
+                            <input id="cms-about-photo-1-url" type="hidden" value="">
+                            <label for="cms-about-photo-1-alt" class="form-label small fw-semibold mb-1">Keterangan Foto 1 (Alt Text)</label>
+                            <input id="cms-about-photo-1-alt" type="text" maxlength="250" class="form-control form-control-sm" placeholder="Contoh: Guru membacakan buku cerita bersama siswa">
+                            <p id="cms-about-upload-1-status" class="small text-body-secondary mt-2 mb-0">Format JPG, PNG, atau WebP (maks. 2 MB).</p>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="col-12 col-md-6">
+                        <div class="card h-100 border">
+                          <div class="card-body">
+                            <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                              <span class="badge text-bg-warning">Foto 2 - Overlay (Bawah)</span>
+                              <button type="button" id="cms-about-upload-2-btn" class="btn btn-success btn-sm d-inline-flex align-items-center gap-1 text-nowrap flex-shrink-0">
+                                <i data-lucide="upload" class="lucide-icon" aria-hidden="true"></i>
+                                <span>Unggah Foto 2</span>
+                              </button>
+                            </div>
+                            <div id="cms-about-preview-2" class="cms-portrait-preview mb-2" style="aspect-ratio: 4/3; max-width: 100%;">
+                              <i data-lucide="image" class="lucide-icon-lg text-secondary mb-2" aria-hidden="true"></i>
+                              <span class="small text-body-secondary px-2">Belum ada Foto 2</span>
+                            </div>
+                            <input id="cms-about-file-2" type="file" accept="image/jpeg,image/png,image/webp" class="visually-hidden">
+                            <input id="cms-about-photo-2-url" type="hidden" value="">
+                            <label for="cms-about-photo-2-alt" class="form-label small fw-semibold mb-1">Keterangan Foto 2 (Alt Text)</label>
+                            <input id="cms-about-photo-2-alt" type="text" maxlength="250" class="form-control form-control-sm" placeholder="Contoh: Anak-anak berdoa bersama sebelum memulai kegiatan">
+                            <p id="cms-about-upload-2-status" class="small text-body-secondary mt-2 mb-0">Format JPG, PNG, atau WebP (maks. 2 MB).</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Teks Tentang Sekolah -->
+                    <div class="row g-3">
+                      <div class="col-12 col-lg-8">
+                        <label for="cms-about-heading" class="form-label small fw-semibold">Judul Tentang Sekolah <span class="text-danger" aria-hidden="true">*</span></label>
+                        <input id="cms-about-heading" type="text" maxlength="180" class="form-control" required>
+                      </div>
+                      <div class="col-12 col-lg-4">
+                        <label for="cms-about-cta" class="form-label small fw-semibold">Teks Tombol Profil</label>
+                        <input id="cms-about-cta" type="text" maxlength="100" class="form-control">
+                      </div>
+                      <div class="col-12">
+                        <label for="cms-about-description" class="form-label small fw-semibold">Deskripsi Tentang Sekolah <span class="text-danger" aria-hidden="true">*</span></label>
+                        <textarea id="cms-about-description" rows="3" maxlength="1200" class="form-control" required></textarea>
+                      </div>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <div class="mb-2">
+                      <h4 class="h6 fw-bold mb-1">3 Poin Nilai Utama Sekolah</h4>
+                      <p class="small text-body-secondary mb-0">Ditampilkan bernomor 01, 02, 03 tepat di bawah deskripsi Tentang Sekolah.</p>
+                    </div>
+
+                    <div class="row g-3">
+                      <div class="col-12 col-md-4">
+                        <div class="p-3 border rounded bg-light-subtle h-100">
+                          <span class="badge text-bg-success mb-2">Poin 01</span>
+                          <div class="mb-2">
+                            <label for="cms-about-hl-title-0" class="form-label small fw-semibold mb-1">Judul Poin 1 <span class="text-danger" aria-hidden="true">*</span></label>
+                            <input id="cms-about-hl-title-0" type="text" maxlength="80" class="form-control form-control-sm" required>
+                          </div>
+                          <div>
+                            <label for="cms-about-hl-desc-0" class="form-label small fw-semibold mb-1">Deskripsi Poin 1 <span class="text-danger" aria-hidden="true">*</span></label>
+                            <textarea id="cms-about-hl-desc-0" rows="3" maxlength="400" class="form-control form-control-sm" required></textarea>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-12 col-md-4">
+                        <div class="p-3 border rounded bg-light-subtle h-100">
+                          <span class="badge text-bg-warning mb-2">Poin 02</span>
+                          <div class="mb-2">
+                            <label for="cms-about-hl-title-1" class="form-label small fw-semibold mb-1">Judul Poin 2 <span class="text-danger" aria-hidden="true">*</span></label>
+                            <input id="cms-about-hl-title-1" type="text" maxlength="80" class="form-control form-control-sm" required>
+                          </div>
+                          <div>
+                            <label for="cms-about-hl-desc-1" class="form-label small fw-semibold mb-1">Deskripsi Poin 2 <span class="text-danger" aria-hidden="true">*</span></label>
+                            <textarea id="cms-about-hl-desc-1" rows="3" maxlength="400" class="form-control form-control-sm" required></textarea>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-12 col-md-4">
+                        <div class="p-3 border rounded bg-light-subtle h-100">
+                          <span class="badge text-bg-info mb-2">Poin 03</span>
+                          <div class="mb-2">
+                            <label for="cms-about-hl-title-2" class="form-label small fw-semibold mb-1">Judul Poin 3 <span class="text-danger" aria-hidden="true">*</span></label>
+                            <input id="cms-about-hl-title-2" type="text" maxlength="80" class="form-control form-control-sm" required>
+                          </div>
+                          <div>
+                            <label for="cms-about-hl-desc-2" class="form-label small fw-semibold mb-1">Deskripsi Poin 3 <span class="text-danger" aria-hidden="true">*</span></label>
+                            <textarea id="cms-about-hl-desc-2" rows="3" maxlength="400" class="form-control form-control-sm" required></textarea>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="mt-4 d-flex justify-content-end">
+                      <button type="submit" id="cms-about-submit" class="btn btn-success btn-sm d-inline-flex align-items-center gap-1 text-nowrap">
+                        <i data-lucide="save" class="lucide-icon" aria-hidden="true"></i>
+                        <span>Simpan Tentang Sekolah</span>
+                      </button>
+                    </div>
+                  </form>
+                </div>
+
+                <!-- SUBTAB 2C: PROGRAM UNGGULAN -->
+                <div id="cms-pane-programs" data-cms-pane="programs" role="tabpanel" aria-labelledby="cms-subtab-programs" hidden>
+                  <form id="cms-programs-form" novalidate>
+                    <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2 mb-3">
+                      <div>
+                        <h3 class="h6 fw-bold mb-1">Pengaturan Program Unggulan Sekolah</h3>
+                        <p class="small text-body-secondary mb-0">Perubahan judul, foto, dan poin program unggulan otomatis tampil di <strong>Beranda</strong> dan halaman <strong>Program Pembelajaran</strong>.</p>
+                      </div>
+                      <button type="button" id="cms-programs-add-btn" class="btn btn-success btn-sm d-inline-flex align-items-center gap-1 text-nowrap flex-shrink-0">
+                        <i data-lucide="plus" class="lucide-icon" aria-hidden="true"></i>
+                        <span>Tambah Program</span>
+                      </button>
+                    </div>
+                    <div id="cms-programs-alert" role="alert" class="alert alert-danger py-2 px-3 small mb-3" hidden></div>
+
+                    <div class="row g-3 mb-4">
+                      <div class="col-12 col-lg-5">
+                        <label for="cms-programs-heading" class="form-label small fw-semibold">Judul Bagian Program Unggulan <span class="text-danger" aria-hidden="true">*</span></label>
+                        <input id="cms-programs-heading" type="text" maxlength="180" class="form-control" required>
+                      </div>
+                      <div class="col-12 col-lg-7">
+                        <label for="cms-programs-subtitle" class="form-label small fw-semibold">Deskripsi Singkat Bagian <span class="text-danger" aria-hidden="true">*</span></label>
+                        <textarea id="cms-programs-subtitle" rows="2" maxlength="600" class="form-control" required></textarea>
+                      </div>
+                    </div>
+
+                    <div id="cms-programs-list" class="row g-3"></div>
+
+                    <div class="mt-4 d-flex justify-content-end">
+                      <button type="submit" id="cms-programs-submit" class="btn btn-success btn-sm d-inline-flex align-items-center gap-1 text-nowrap">
+                        <i data-lucide="save" class="lucide-icon" aria-hidden="true"></i>
+                        <span>Simpan Program Unggulan</span>
+                      </button>
+                    </div>
+                  </form>
+                </div>
+
+                <!-- SUBTAB 2D: TIM TENAGA PENDIDIK -->
+                <div id="cms-pane-teachers" data-cms-pane="teachers" role="tabpanel" aria-labelledby="cms-subtab-teachers" hidden>
+                  <form id="cms-teachers-form" novalidate>
+                    <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2 mb-3">
+                      <div>
+                        <h3 class="h6 fw-bold mb-1">Tim Tenaga Pendidik (Profil Sekolah)</h3>
+                        <p class="small text-body-secondary mb-0">Unggah foto guru (tampil penuh di kartu). Saat pengunjung mengarahkan kursor / mengetuk kartu di halaman <a href="/profil.html#tenaga-pendidik" target="_blank" rel="noopener noreferrer">Profil Sekolah</a>, deskripsi guru akan muncul.</p>
+                      </div>
+                      <button type="button" id="cms-teachers-add-btn" class="btn btn-success btn-sm d-inline-flex align-items-center gap-1 text-nowrap flex-shrink-0">
+                        <i data-lucide="plus" class="lucide-icon" aria-hidden="true"></i>
+                        <span>Tambah Guru</span>
+                      </button>
+                    </div>
+                    <div id="cms-teachers-alert" role="alert" class="alert alert-danger py-2 px-3 small mb-3" hidden></div>
+
+                    <div class="row g-3 mb-4">
+                      <div class="col-12 col-lg-5">
+                        <label for="cms-teachers-heading" class="form-label small fw-semibold">Judul Bagian <span class="text-danger" aria-hidden="true">*</span></label>
+                        <input id="cms-teachers-heading" type="text" maxlength="160" class="form-control" required>
+                      </div>
+                      <div class="col-12 col-lg-7">
+                        <label for="cms-teachers-subtitle" class="form-label small fw-semibold">Deskripsi Singkat Bagian <span class="text-danger" aria-hidden="true">*</span></label>
+                        <textarea id="cms-teachers-subtitle" rows="2" maxlength="600" class="form-control" required></textarea>
+                      </div>
+                    </div>
+
+                    <div id="cms-teachers-list" class="row g-3"></div>
+
+                    <div class="mt-4 d-flex justify-content-end">
+                      <button type="submit" id="cms-teachers-submit" class="btn btn-success btn-sm d-inline-flex align-items-center gap-1 text-nowrap">
+                        <i data-lucide="save" class="lucide-icon" aria-hidden="true"></i>
+                        <span>Simpan Tim Tenaga Pendidik</span>
+                      </button>
+                    </div>
+                  </form>
+                </div>
+
+                <!-- SUBTAB 3: FASILITAS SEKOLAH -->
+                <div id="cms-pane-facilities" data-cms-pane="facilities" role="tabpanel" aria-labelledby="cms-subtab-facilities" hidden>
+                  <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2 mb-3">
+                    <div>
+                      <h3 class="h6 fw-bold mb-1">Daftar Fasilitas Sekolah</h3>
+                      <p class="small text-body-secondary mb-0">Perubahan foto dan keterangan fasilitas otomatis sinkron antara Beranda dan halaman Profil Sekolah.</p>
+                    </div>
+                    <button type="button" id="cms-add-facility-btn" class="btn btn-success btn-sm d-inline-flex align-items-center gap-1 text-nowrap flex-shrink-0">
+                      <i data-lucide="plus" class="lucide-icon" aria-hidden="true"></i>
+                      <span>Tambah Fasilitas</span>
+                    </button>
+                  </div>
+                  <div id="cms-facilities-grid" class="row g-3"></div>
+                </div>
+
+                <!-- SUBTAB 4: GALERI & KEGIATAN -->
+                <div id="cms-pane-gallery" data-cms-pane="gallery" role="tabpanel" aria-labelledby="cms-subtab-gallery" hidden>
+                  <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2 mb-3">
+                    <div>
+                      <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                        <h3 class="h6 fw-bold mb-0">Galeri &amp; Dokumentasi Kegiatan</h3>
+                        <span id="cms-home-quota-badge" class="badge text-bg-info">0 / 5 foto di Beranda</span>
+                      </div>
+                      <p class="small text-body-secondary mb-0">Foto yang dicentang <strong>Tampil di Beranda</strong> akan muncul di grid 5 kegiatan Beranda (1 kartu besar + 4 kartu kecil).</p>
+                    </div>
+                    <button type="button" id="cms-add-gallery-btn" class="btn btn-success btn-sm d-inline-flex align-items-center gap-1 text-nowrap flex-shrink-0">
+                      <i data-lucide="plus" class="lucide-icon" aria-hidden="true"></i>
+                      <span>Tambah Foto Galeri</span>
+                    </button>
+                  </div>
+
+                  <div id="cms-gallery-filters" role="group" aria-label="Filter foto galeri admin" class="d-flex flex-wrap gap-2 mb-3">
+                    <button type="button" data-cms-gallery-filter="semua" aria-pressed="true" class="btn btn-success btn-sm">Semua</button>
+                    <button type="button" data-cms-gallery-filter="home" aria-pressed="false" class="btn btn-outline-secondary btn-sm">Di Beranda</button>
+                    <button type="button" data-cms-gallery-filter="keagamaan" aria-pressed="false" class="btn btn-outline-secondary btn-sm">Keagamaan</button>
+                    <button type="button" data-cms-gallery-filter="belajar" aria-pressed="false" class="btn btn-outline-secondary btn-sm">Belajar</button>
+                    <button type="button" data-cms-gallery-filter="kreativitas" aria-pressed="false" class="btn btn-outline-secondary btn-sm">Kreativitas</button>
+                    <button type="button" data-cms-gallery-filter="fasilitas" aria-pressed="false" class="btn btn-outline-secondary btn-sm">Fasilitas</button>
+                  </div>
+
+                  <div id="cms-gallery-grid" class="row g-3"></div>
+                </div>
+
+                <!-- SUBTAB 5: LORONG & RUANGAN KELAS -->
+                <div id="cms-pane-hallway" data-cms-pane="hallway" role="tabpanel" aria-labelledby="cms-subtab-hallway" hidden>
+                  <form id="cms-hallway-form" novalidate>
+                    <div id="cms-hallway-alert" role="alert" class="alert alert-danger py-2 px-3 small mb-3" hidden></div>
+                    <div class="row g-4 align-items-start">
+                      <div class="col-12 col-lg-5 text-center">
+                        <div id="cms-hallway-preview" class="cms-portrait-preview mb-3" style="aspect-ratio: 16/10; max-width: 100%;">
+                          <i data-lucide="camera" class="lucide-icon-lg text-secondary mb-2" aria-hidden="true"></i>
+                          <span class="small text-body-secondary px-2">Belum ada foto lorong sekolah</span>
+                        </div>
+                        <input id="cms-hallway-file-input" type="file" accept="image/jpeg,image/png,image/webp" class="visually-hidden">
+                        <input id="cms-hallway-photo-url" type="hidden" value="">
+                        <div class="d-flex flex-wrap justify-content-center gap-2">
+                          <button type="button" id="cms-hallway-upload-btn" class="btn btn-success btn-sm d-inline-flex align-items-center gap-1 text-nowrap">
+                            <i data-lucide="upload" class="lucide-icon" aria-hidden="true"></i>
+                            <span>Unggah Foto Lorong</span>
+                          </button>
+                          <button type="button" id="cms-hallway-remove-photo-btn" class="btn btn-outline-danger btn-sm d-inline-flex align-items-center gap-1 text-nowrap" hidden>
+                            <i data-lucide="trash-2" class="lucide-icon" aria-hidden="true"></i>
+                            <span>Hapus Foto</span>
+                          </button>
+                        </div>
+                        <p id="cms-hallway-upload-status" class="small text-body-secondary mt-2 mb-0">Unggah foto asli lorong sekolah (JPG, PNG, atau WebP maks. 2 MB).</p>
+                      </div>
+
+                      <div class="col-12 col-lg-7">
+                        <div class="row g-3">
+                          <div class="col-12">
+                            <label for="cms-hallway-title" class="form-label small fw-semibold">Judul Bagian Lorong &amp; Lingkungan <span class="text-danger" aria-hidden="true">*</span></label>
+                            <input id="cms-hallway-title" type="text" maxlength="160" class="form-control" required>
+                          </div>
+                          <div class="col-12">
+                            <label for="cms-hallway-subtitle" class="form-label small fw-semibold">Deskripsi Lingkungan Sekolah <span class="text-danger" aria-hidden="true">*</span></label>
+                            <textarea id="cms-hallway-subtitle" rows="3" maxlength="600" class="form-control" required></textarea>
+                          </div>
+                          <div class="col-12">
+                            <label for="cms-hallway-rooms" class="form-label small fw-semibold">Daftar Ruangan &amp; Kelas (1 ruangan per baris) <span class="text-danger" aria-hidden="true">*</span></label>
+                            <textarea id="cms-hallway-rooms" rows="6" class="form-control font-monospace small" required></textarea>
+                            <div class="form-text">Format tiap baris: <code>Nama Ruangan | Label Singkat | Deskripsi singkat ruangan</code></div>
+                          </div>
+                        </div>
+                        <div class="mt-3 d-flex justify-content-end">
+                          <button type="submit" id="cms-hallway-submit" class="btn btn-success btn-sm d-inline-flex align-items-center gap-1 text-nowrap">
+                            <i data-lucide="save" class="lucide-icon" aria-hidden="true"></i>
+                            <span>Simpan Info Lorong &amp; Ruangan</span>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </form>
+                </div>
+
+                <!-- SUBTAB 6: PRESTASI SEKOLAH -->
+                <div id="cms-pane-achievements" data-cms-pane="achievements" role="tabpanel" aria-labelledby="cms-subtab-achievements" hidden>
+                  <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2 mb-3">
+                    <div>
+                      <h3 class="h6 fw-bold mb-1">Daftar Prestasi &amp; Penghargaan Sekolah</h3>
+                      <p class="small text-body-secondary mb-0">Data prestasi yang ditambahkan di sini otomatis tampil pada halaman publik <a href="/prestasi.html" target="_blank" rel="noopener noreferrer">Prestasi Sekolah</a>.</p>
+                    </div>
+                    <button type="button" id="cms-add-achievement-btn" class="btn btn-success btn-sm d-inline-flex align-items-center gap-1 text-nowrap flex-shrink-0">
+                      <i data-lucide="plus" class="lucide-icon" aria-hidden="true"></i>
+                      <span>Tambah Prestasi</span>
+                    </button>
+                  </div>
+                  <div id="cms-achievements-grid" class="row g-3"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <!-- AdminLTE Footer -->
+    <footer class="app-footer small">
+      <div class="float-end d-none d-sm-inline text-body-secondary">AdminLTE v4.10.4</div>
+      <strong>&copy; <span data-year></span> Bustanul Athfal 'Aisyiyah Pacitan.</strong> Panel Pengelola Tata Usaha.
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: DETAIL PENDAFTARAN PPDB                                      -->
+  <!-- ===================================================================== -->
+  <div
+    id="admin-ppdb-modal"
+    class="admin-modal-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="admin-ppdb-modal-title"
+    hidden
+  >
+    <div class="modal-dialog modal-xl">
+      <div class="modal-content">
+        <div class="modal-header align-items-start gap-2">
+          <div class="min-w-0">
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+              <code id="admin-ppdb-modal-code" class="badge text-bg-light border text-success-emphasis fs-6">ABA-2026-0000</code>
+              <span id="admin-ppdb-modal-status-badge" class="badge text-bg-info">Baru</span>
+            </div>
+            <h2 id="admin-ppdb-modal-title" class="modal-title h5 fw-bold mb-0">Detail Pendaftaran PPDB</h2>
+          </div>
+          <button
+            type="button"
+            id="admin-ppdb-modal-close"
+            class="btn btn-outline-secondary admin-icon-btn ms-auto"
+            aria-label="Tutup modal detail PPDB"
+          >
+            <i data-lucide="x" class="lucide-icon" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <div class="modal-body p-3 p-sm-4">
+          <div id="admin-ppdb-modal-loading" class="text-center py-5 text-body-secondary" hidden>
+            <div class="spinner-border spinner-border-sm text-success me-2" role="status" aria-hidden="true"></div>
+            <span>Memuat detail formulir pendaftar...</span>
+          </div>
+
+          <div id="admin-ppdb-modal-content" class="d-flex flex-column gap-4">
+            <div class="alert alert-light border d-flex flex-wrap align-items-center justify-content-between gap-2 mb-0">
+              <p id="admin-ppdb-meta-text" class="small text-body-secondary mb-0"></p>
+              <div class="d-flex flex-wrap gap-2">
+                <button type="button" id="admin-ppdb-print-btn" class="btn btn-warning btn-sm fw-semibold">
+                  <i data-lucide="printer" class="lucide-icon" aria-hidden="true"></i>
+                  <span>Cetak Formulir A4</span>
+                </button>
+                <button type="button" id="admin-ppdb-delete-btn" class="btn btn-outline-danger btn-sm">
+                  <i data-lucide="trash-2" class="lucide-icon" aria-hidden="true"></i>
+                  <span>Hapus Pendaftaran</span>
+                </button>
+              </div>
+            </div>
+
+            <div id="admin-ppdb-modal-body" class="d-flex flex-column gap-3"></div>
+
+            <!-- Inline Document Preview -->
+            <div id="admin-ppdb-doc-preview" class="card card-outline card-info" hidden>
+              <div class="card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
+                <span id="admin-ppdb-doc-preview-title" class="fw-semibold small text-truncate"></span>
+                <div class="d-flex flex-wrap gap-2">
+                  <a id="admin-ppdb-doc-preview-open" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline-secondary btn-sm">Buka di Tab Baru</a>
+                  <button type="button" id="admin-ppdb-doc-preview-close" class="btn btn-outline-secondary btn-sm">Tutup Pratinjau</button>
+                </div>
+              </div>
+              <div id="admin-ppdb-doc-preview-stage" class="card-body p-0 bg-body"></div>
+            </div>
+
+            <!-- Status & Admin Notes Form -->
+            <form id="admin-ppdb-status-form" class="card card-outline card-success mb-0">
+              <div class="card-header">
+                <h3 class="card-title h6 fw-bold mb-0">Status Verifikasi &amp; Catatan Tata Usaha</h3>
+              </div>
+              <div class="card-body">
+                <div id="admin-ppdb-status-alert" role="alert" class="alert alert-danger py-2 px-3 small mb-3" hidden></div>
+                <div class="row g-3">
+                  <div class="col-12 col-md-4">
+                    <label for="admin-ppdb-status-select" class="form-label small fw-semibold">Status Pendaftaran</label>
+                    <select id="admin-ppdb-status-select" name="status" class="form-select">
+                      <option value="baru">Baru</option>
+                      <option value="verifikasi">Dalam Verifikasi</option>
+                      <option value="diterima">Diterima</option>
+                      <option value="ditolak">Ditolak</option>
+                    </select>
+                  </div>
+                  <div class="col-12 col-md-8">
+                    <label for="admin-ppdb-notes-input" class="form-label small fw-semibold">Catatan Admin / TU</label>
+                    <textarea id="admin-ppdb-notes-input" name="adminNotes" rows="3" maxlength="2000" class="form-control" placeholder="Catatan kelengkapan berkas atau tindak lanjut verifikasi..."></textarea>
+                  </div>
+                </div>
+              </div>
+              <div class="card-footer d-flex justify-content-end">
+                <button type="submit" id="admin-ppdb-status-submit" class="btn btn-success btn-sm">
+                  <i data-lucide="save" class="lucide-icon" aria-hidden="true"></i>
+                  <span>Simpan Verifikasi</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: TAMBAH / EDIT ARTIKEL BERITA                                 -->
+  <!-- ===================================================================== -->
+  <div
+    id="admin-news-modal"
+    class="admin-modal-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="admin-news-modal-title"
+    hidden
+  >
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header align-items-start gap-2">
+          <div>
+            <span class="d-block small text-success fw-semibold">Publikasi Website Sekolah</span>
+            <h2 id="admin-news-modal-title" class="modal-title h5 fw-bold mb-0">Tambah Artikel Berita</h2>
+          </div>
+          <button
+            type="button"
+            id="admin-news-modal-close"
+            class="btn btn-outline-secondary admin-icon-btn ms-auto"
+            aria-label="Tutup modal artikel berita"
+          >
+            <i data-lucide="x" class="lucide-icon" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <form id="admin-news-form" novalidate>
+          <div class="modal-body p-3 p-sm-4">
+            <div id="admin-news-form-alert" role="alert" class="alert alert-danger py-2 px-3 small mb-3" hidden></div>
+
+            <div class="mb-3">
+              <label for="news-form-title" class="form-label small fw-semibold">Judul Artikel <span class="text-danger" aria-hidden="true">*</span></label>
+              <input id="news-form-title" name="title" type="text" maxlength="220" class="form-control" placeholder="Judul berita atau pengumuman (min. 5 karakter)" required aria-describedby="err-news-title">
+              <p id="err-news-title" class="form-error" hidden></p>
+            </div>
+
+            <div class="row g-3 mb-3">
+              <div class="col-12 col-sm-6">
+                <label for="news-form-slug" class="form-label small fw-semibold">Slug URL (Opsional)</label>
+                <input id="news-form-slug" name="slug" type="text" maxlength="180" class="form-control" placeholder="otomatis-dari-judul-jika-kosong" aria-describedby="err-news-slug">
+                <p id="err-news-slug" class="form-error" hidden></p>
+              </div>
+              <div class="col-12 col-sm-6">
+                <label for="news-form-category" class="form-label small fw-semibold">Kategori <span class="text-danger" aria-hidden="true">*</span></label>
+                <select id="news-form-category" name="category" class="form-select" required aria-describedby="err-news-category">
+                  <option value="Kegiatan">Kegiatan</option>
+                  <option value="Pengumuman">Pengumuman</option>
+                  <option value="Parenting">Parenting</option>
+                  <option value="Prestasi">Prestasi</option>
+                </select>
+                <p id="err-news-category" class="form-error" hidden></p>
+              </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+              <div class="col-12 col-sm-6">
+                <label for="news-form-author" class="form-label small fw-semibold">Nama Penulis</label>
+                <input id="news-form-author" name="authorName" type="text" maxlength="120" class="form-control" placeholder="Tim Publikasi Sekolah" aria-describedby="err-news-author">
+                <p id="err-news-author" class="form-error" hidden></p>
+              </div>
+              <div class="col-12 col-sm-6">
+                <label for="news-form-date" class="form-label small fw-semibold">Tanggal Terbit</label>
+                <input id="news-form-date" name="publishedDate" type="date" class="form-control" aria-describedby="err-news-date">
+                <p id="err-news-date" class="form-error" hidden></p>
+              </div>
+            </div>
+
+            <div class="card bg-body-tertiary border mb-3">
+              <div class="card-body p-3">
+                <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2 mb-2">
+                  <div>
+                    <span class="d-block small fw-semibold">Unggah Foto Berita Langsung</span>
+                    <span id="news-upload-status" class="small text-body-secondary">JPG, PNG, atau WebP (maks. 2 MB).</span>
+                  </div>
+                  <div class="d-flex flex-wrap gap-2">
+                    <input id="news-form-image-file" type="file" accept="image/jpeg,image/png,image/webp" class="visually-hidden">
+                    <button type="button" id="news-form-upload-btn" class="btn btn-success btn-sm">
+                      <i data-lucide="upload" class="lucide-icon" aria-hidden="true"></i>
+                      <span>Pilih &amp; Unggah Foto</span>
+                    </button>
+                    <button type="button" id="news-form-remove-photo-btn" class="btn btn-outline-danger btn-sm" hidden>
+                      <i data-lucide="trash-2" class="lucide-icon" aria-hidden="true"></i>
+                      <span>Hapus Foto</span>
+                    </button>
+                  </div>
+                </div>
+                <div id="news-image-preview-wrap" class="cms-upload-preview-box mt-2" hidden>
+                  <img id="news-image-preview-img" src="" alt="Pratinjau foto artikel berita">
+                </div>
+              </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+              <div class="col-12 col-sm-6">
+                <label for="news-form-image-url" class="form-label small fw-semibold">URL / Path Gambar (Terisi Otomatis saat Unggah)</label>
+                <input id="news-form-image-url" name="imageUrl" type="text" maxlength="500" class="form-control" placeholder="/api/media/..., assets/images/news/... atau https://..." aria-describedby="err-news-image-url">
+                <p id="err-news-image-url" class="form-error" hidden></p>
+              </div>
+              <div class="col-12 col-sm-6">
+                <label for="news-form-image-alt" class="form-label small fw-semibold">Teks Alternatif Gambar</label>
+                <input id="news-form-image-alt" name="imageAlt" type="text" maxlength="250" class="form-control" placeholder="Deskripsi singkat foto" aria-describedby="err-news-image-alt">
+                <p id="err-news-image-alt" class="form-error" hidden></p>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="news-form-placeholder" class="form-label small fw-semibold">Label Placeholder (Jika Tanpa Foto)</label>
+              <input id="news-form-placeholder" name="placeholderLabel" type="text" maxlength="100" class="form-control" placeholder="Contoh: Foto Kegiatan Sekolah" aria-describedby="err-news-placeholder">
+              <p id="err-news-placeholder" class="form-error" hidden></p>
+            </div>
+
+            <div class="mb-3">
+              <label for="news-form-excerpt" class="form-label small fw-semibold">Ringkasan Artikel <span class="text-danger" aria-hidden="true">*</span></label>
+              <textarea id="news-form-excerpt" name="excerpt" rows="2" maxlength="600" class="form-control" placeholder="Ringkasan singkat isi artikel (min. 10 karakter)" required aria-describedby="err-news-excerpt"></textarea>
+              <p id="err-news-excerpt" class="form-error" hidden></p>
+            </div>
+
+            <div class="mb-3">
+              <label for="news-form-paragraphs" class="form-label small fw-semibold">Isi Paragraf Artikel <span class="text-danger" aria-hidden="true">*</span></label>
+              <textarea id="news-form-paragraphs" name="paragraphs" rows="6" class="form-control" placeholder="Tuliskan isi artikel. Pisahkan antar paragraf dengan baris baru." required aria-describedby="err-news-paragraphs"></textarea>
+              <div class="form-text">Pisahkan setiap paragraf dengan baris kosong atau Enter (1 sampai 30 paragraf).</div>
+              <p id="err-news-paragraphs" class="form-error" hidden></p>
+            </div>
+
+            <div class="d-flex flex-wrap gap-4 pt-1">
+              <div class="form-check form-switch">
+                <input id="news-form-published" name="isPublished" type="checkbox" class="form-check-input" checked>
+                <label for="news-form-published" class="form-check-label fw-medium">Terbitkan sekarang</label>
+              </div>
+              <div class="form-check form-switch">
+                <input id="news-form-featured" name="isFeatured" type="checkbox" class="form-check-input">
+                <label for="news-form-featured" class="form-check-label fw-medium">Jadikan Artikel Pilihan</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" id="admin-news-modal-cancel" class="btn btn-outline-secondary btn-sm">Batal</button>
+            <button type="submit" id="admin-news-form-submit" class="btn btn-success btn-sm">
+              <i data-lucide="save" class="lucide-icon" aria-hidden="true"></i>
+              <span>Simpan Artikel</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3B: BALAS EMAIL PESAN KONTAK                                    -->
+  <!-- ===================================================================== -->
+  <div
+    id="admin-contact-reply-modal"
+    class="admin-modal-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="admin-contact-reply-title"
+    hidden
+  >
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header align-items-start gap-2">
+          <div>
+            <span class="d-block small text-success fw-semibold">Pesan Kontak Masuk</span>
+            <h2 id="admin-contact-reply-title" class="modal-title h5 fw-bold mb-0">Balas Email Pengunjung</h2>
+          </div>
+          <button
+            type="button"
+            id="admin-contact-reply-close"
+            class="btn btn-outline-secondary admin-icon-btn ms-auto"
+            aria-label="Tutup dialog balas email"
+          >
+            <i data-lucide="x" class="lucide-icon" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <form id="admin-contact-reply-form" novalidate>
+          <div class="modal-body p-3 p-sm-4">
+            <div id="admin-contact-reply-alert" role="alert" class="alert alert-danger py-2 px-3 small mb-3" hidden></div>
+
+            <div class="p-3 rounded bg-body-tertiary border mb-3">
+              <div class="small text-body-secondary mb-1">Kepada:</div>
+              <div id="admin-contact-reply-to" class="fw-semibold small text-success mb-2 text-break">-</div>
+              <div class="small text-body-secondary mb-1">Pesan asli:</div>
+              <p id="admin-contact-reply-original" class="small mb-0 text-break" style="white-space: pre-wrap;">-</p>
+            </div>
+
+            <div class="mb-3">
+              <label for="admin-contact-reply-subject" class="form-label small fw-semibold">Subjek Email <span class="text-danger" aria-hidden="true">*</span></label>
+              <input id="admin-contact-reply-subject" type="text" maxlength="180" class="form-control" required>
+            </div>
+
+            <div class="mb-0">
+              <label for="admin-contact-reply-message" class="form-label small fw-semibold">Isi Balasan <span class="text-danger" aria-hidden="true">*</span></label>
+              <textarea id="admin-contact-reply-message" rows="5" maxlength="4000" class="form-control" placeholder="Tulis balasan untuk pengirim pesan..." required></textarea>
+              <div class="form-text">Setelah email terkirim, status pesan otomatis berubah menjadi <strong>Ditindaklanjuti</strong>.</div>
+            </div>
+          </div>
+
+          <div class="modal-footer d-flex flex-wrap justify-content-between gap-2">
+            <a id="admin-contact-reply-mailto" href="#" class="btn btn-outline-secondary btn-sm d-inline-flex align-items-center gap-1 text-nowrap">
+              <i data-lucide="external-link" class="lucide-icon" aria-hidden="true"></i>
+              <span>Buka Aplikasi Email</span>
+            </a>
+            <div class="d-flex gap-2 ms-auto">
+              <button type="button" id="admin-contact-reply-cancel" class="btn btn-outline-secondary btn-sm">Batal</button>
+              <button type="submit" id="admin-contact-reply-submit" class="btn btn-success btn-sm d-inline-flex align-items-center gap-1 text-nowrap">
+                <i data-lucide="send" class="lucide-icon" aria-hidden="true"></i>
+                <span>Kirim Balasan Email</span>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: KONFIRMASI PENGHAPUSAN                                       -->
+  <!-- ===================================================================== -->
+  <div
+    id="admin-confirm-modal"
+    class="admin-modal-overlay admin-modal-confirm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="admin-confirm-title"
+    hidden
+  >
+    <div class="modal-dialog modal-dialog-centered" style="max-width: 460px;">
+      <div class="modal-content">
+        <div class="modal-header align-items-center gap-2">
+          <span class="badge text-bg-danger p-2 d-inline-flex align-items-center justify-content-center">
+            <i data-lucide="alert-triangle" class="lucide-icon" aria-hidden="true"></i>
+          </span>
+          <h2 id="admin-confirm-title" class="modal-title h6 fw-bold mb-0">Konfirmasi Penghapusan</h2>
+          <button
+            type="button"
+            id="admin-confirm-close"
+            class="btn btn-outline-secondary admin-icon-btn ms-auto"
+            aria-label="Tutup dialog konfirmasi"
+          >
+            <i data-lucide="x" class="lucide-icon" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <p id="admin-confirm-message" class="small text-body-secondary mb-0"></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="admin-confirm-cancel" class="btn btn-outline-secondary btn-sm">Batal</button>
+          <button type="button" id="admin-confirm-ok" class="btn btn-danger btn-sm">Ya, Hapus</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 4: TAMBAH / EDIT ITEM TAMPILAN (HERO, FASILITAS, GALERI)        -->
+  <!-- ===================================================================== -->
+  <div
+    id="admin-cms-modal"
+    class="admin-modal-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="admin-cms-modal-title"
+    hidden
+  >
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header align-items-start gap-2">
+          <div>
+            <span id="admin-cms-modal-eyebrow" class="d-block small text-success fw-semibold">Pengaturan Tampilan</span>
+            <h2 id="admin-cms-modal-title" class="modal-title h5 fw-bold mb-0">Tambah Item</h2>
+          </div>
+          <button
+            type="button"
+            id="admin-cms-modal-close"
+            class="btn btn-outline-secondary admin-icon-btn ms-auto"
+            aria-label="Tutup modal pengaturan tampilan"
+          >
+            <i data-lucide="x" class="lucide-icon" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <form id="admin-cms-form" novalidate>
+          <div class="modal-body p-3 p-sm-4">
+            <div id="admin-cms-form-alert" role="alert" class="alert alert-danger py-2 px-3 small mb-3" hidden></div>
+
+            <!-- Upload Foto -->
+            <div class="card bg-body-tertiary border mb-3">
+              <div class="card-body p-3">
+                <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2 mb-2">
+                  <div>
+                    <span class="d-block small fw-semibold">Foto <span id="cms-modal-photo-required" class="text-danger" aria-hidden="true">*</span></span>
+                    <span id="cms-modal-upload-status" class="small text-body-secondary">Pilih file JPG, PNG, atau WebP (maks. 2 MB).</span>
+                  </div>
+                  <div class="d-flex flex-wrap gap-2">
+                    <input id="cms-modal-file-input" type="file" accept="image/jpeg,image/png,image/webp" class="visually-hidden">
+                    <button type="button" id="cms-modal-upload-btn" class="btn btn-success btn-sm">
+                      <i data-lucide="upload" class="lucide-icon" aria-hidden="true"></i>
+                      <span>Unggah Foto</span>
+                    </button>
+                    <button type="button" id="cms-modal-remove-photo-btn" class="btn btn-outline-danger btn-sm" hidden>
+                      <i data-lucide="trash-2" class="lucide-icon" aria-hidden="true"></i>
+                      <span>Hapus Foto</span>
+                    </button>
+                  </div>
+                </div>
+                <div id="cms-modal-preview-wrap" class="cms-upload-preview-box mt-2" hidden>
+                  <img id="cms-modal-preview-img" src="" alt="Pratinjau foto">
+                </div>
+                <div class="mt-2">
+                  <label for="cms-modal-image-url" class="form-label small fw-semibold mb-1">Path / URL Foto</label>
+                  <input id="cms-modal-image-url" name="imageUrl" type="text" maxlength="500" class="form-control form-control-sm" placeholder="/api/media/... atau assets/images/...">
+                </div>
+              </div>
+            </div>
+
+            <!-- Mode: Hero Slide -->
+            <div id="cms-fields-hero" hidden>
+              <div class="mb-3">
+                <label for="cms-hero-slide-alt" class="form-label small fw-semibold">Keterangan Foto (Alt Text) <span class="text-danger" aria-hidden="true">*</span></label>
+                <input id="cms-hero-slide-alt" type="text" maxlength="250" class="form-control" placeholder="Contoh: Anak-anak mengikuti kegiatan belajar bersama guru">
+              </div>
+            </div>
+
+            <!-- Mode: Facility -->
+            <div id="cms-fields-facility" hidden>
+              <div class="row g-3 mb-3">
+                <div class="col-12 col-sm-8">
+                  <label for="cms-facility-title" class="form-label small fw-semibold">Nama Fasilitas <span class="text-danger" aria-hidden="true">*</span></label>
+                  <input id="cms-facility-title" type="text" maxlength="150" class="form-control" placeholder="Contoh: Area Bermain Luar Ruang">
+                </div>
+                <div class="col-12 col-sm-4">
+                  <label for="cms-facility-icon" class="form-label small fw-semibold">Ikon Placeholder</label>
+                  <select id="cms-facility-icon" class="form-select">
+                    <option value="trees">Taman / Outdoor</option>
+                    <option value="school">Ruang Kelas</option>
+                    <option value="book-open">Pojok Baca</option>
+                    <option value="sparkles">Mushola / Ibadah</option>
+                    <option value="building-2">Gedung / Ruang</option>
+                    <option value="sun">Ceria / Halaman</option>
+                    <option value="heart">Kesehatan / UKS</option>
+                  </select>
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="cms-facility-desc" class="form-label small fw-semibold">Deskripsi Fasilitas <span class="text-danger" aria-hidden="true">*</span></label>
+                <textarea id="cms-facility-desc" rows="3" maxlength="600" class="form-control" placeholder="Jelaskan kenyamanan dan fungsi fasilitas ini untuk anak..."></textarea>
+              </div>
+              <div class="mb-3">
+                <label for="cms-facility-alt" class="form-label small fw-semibold">Teks Alt Foto (Opsional)</label>
+                <input id="cms-facility-alt" type="text" maxlength="250" class="form-control" placeholder="Otomatis mengikuti nama fasilitas jika dikosongkan">
+              </div>
+            </div>
+
+            <!-- Mode: Gallery -->
+            <div id="cms-fields-gallery" hidden>
+              <div class="row g-3 mb-3">
+                <div class="col-12 col-sm-7">
+                  <label for="cms-gallery-title" class="form-label small fw-semibold">Judul Kegiatan / Foto <span class="text-danger" aria-hidden="true">*</span></label>
+                  <input id="cms-gallery-title" type="text" maxlength="150" class="form-control" placeholder="Contoh: Manasik Haji Cilik">
+                </div>
+                <div class="col-12 col-sm-5">
+                  <label for="cms-gallery-category" class="form-label small fw-semibold">Kategori <span class="text-danger" aria-hidden="true">*</span></label>
+                  <select id="cms-gallery-category" class="form-select">
+                    <option value="keagamaan">Keagamaan</option>
+                    <option value="belajar">Belajar</option>
+                    <option value="kreativitas">Kreativitas</option>
+                    <option value="fasilitas">Fasilitas</option>
+                    <option value="kegiatan">Kegiatan</option>
+                    <option value="ekstrakurikuler">Ekstrakurikuler</option>
+                    <option value="prestasi">Prestasi</option>
+                    <option value="parenting">Parenting</option>
+                    <option value="__custom__">+ Tambah Kategori Baru...</option>
+                  </select>
+                </div>
+              </div>
+              <div id="cms-gallery-custom-category-wrap" class="mb-3" hidden>
+                <label for="cms-gallery-custom-category" class="form-label small fw-semibold">Nama Kategori Baru <span class="text-danger" aria-hidden="true">*</span></label>
+                <input id="cms-gallery-custom-category" type="text" maxlength="50" class="form-control" placeholder="Contoh: Outing Class, Lomba, Ramadhan">
+                <div class="form-text">Kategori baru akan otomatis muncul di tombol filter Galeri website.</div>
+              </div>
+              <div class="mb-3">
+                <label for="cms-gallery-short" class="form-label small fw-semibold">Ringkasan Kartu Galeri</label>
+                <input id="cms-gallery-short" type="text" maxlength="220" class="form-control" placeholder="Kalimat singkat yang tampil di bawah foto pada halaman Galeri">
+              </div>
+              <div class="mb-3">
+                <label for="cms-gallery-caption" class="form-label small fw-semibold">Keterangan Lengkap (Lightbox &amp; Beranda) <span class="text-danger" aria-hidden="true">*</span></label>
+                <textarea id="cms-gallery-caption" rows="3" maxlength="600" class="form-control" placeholder="Deskripsi kegiatan saat foto diklik atau tampil di Beranda..."></textarea>
+              </div>
+              <div class="row g-3 mb-3">
+                <div class="col-12 col-sm-6">
+                  <label for="cms-gallery-alt" class="form-label small fw-semibold">Teks Alt Foto (Opsional)</label>
+                  <input id="cms-gallery-alt" type="text" maxlength="250" class="form-control" placeholder="Otomatis mengikuti judul jika kosong">
+                </div>
+                <div class="col-12 col-sm-6">
+                  <label for="cms-gallery-badge" class="form-label small fw-semibold">Label Badge Beranda (Khusus Kartu Utama)</label>
+                  <input id="cms-gallery-badge" type="text" maxlength="60" class="form-control" placeholder="Contoh: Kegiatan Keagamaan">
+                </div>
+              </div>
+              <div class="d-flex flex-wrap gap-4 mb-2">
+                <div class="form-check form-switch">
+                  <input id="cms-gallery-show-home" type="checkbox" class="form-check-input">
+                  <label for="cms-gallery-show-home" class="form-check-label fw-medium">Tampilkan di Beranda (maks. 5 foto)</label>
+                </div>
+                <div class="form-check form-switch">
+                  <input id="cms-gallery-home-featured" type="checkbox" class="form-check-input">
+                  <label for="cms-gallery-home-featured" class="form-check-label fw-medium">Jadikan Kartu Utama Besar di Beranda</label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mode: Achievement -->
+            <div id="cms-fields-achievement" hidden>
+              <div class="mb-3">
+                <label for="cms-achievement-title" class="form-label small fw-semibold">Nama Kegiatan / Penghargaan <span class="text-danger" aria-hidden="true">*</span></label>
+                <input id="cms-achievement-title" type="text" maxlength="180" class="form-control" placeholder="Contoh: Juara 1 Lomba Mewarnai Tingkat Kecamatan">
+              </div>
+              <div class="row g-3 mb-3">
+                <div class="col-12 col-sm-5">
+                  <label for="cms-achievement-year" class="form-label small fw-semibold">Tahun Pencapaian <span class="text-danger" aria-hidden="true">*</span></label>
+                  <input id="cms-achievement-year" type="text" maxlength="20" class="form-control" placeholder="Contoh: 2026">
+                </div>
+                <div class="col-12 col-sm-7">
+                  <label for="cms-achievement-category" class="form-label small fw-semibold">Kategori / Tingkat</label>
+                  <input id="cms-achievement-category" type="text" maxlength="60" class="form-control" placeholder="Contoh: Tingkat Kabupaten / Lomba Anak">
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="cms-achievement-desc" class="form-label small fw-semibold">Keterangan Prestasi <span class="text-danger" aria-hidden="true">*</span></label>
+                <textarea id="cms-achievement-desc" rows="3" maxlength="1000" class="form-control" placeholder="Jelaskan secara singkat kegiatan, penyelenggara, atau capaian penghargaan..."></textarea>
+              </div>
+              <div class="mb-3">
+                <label for="cms-achievement-alt" class="form-label small fw-semibold">Teks Alt Foto (Opsional)</label>
+                <input id="cms-achievement-alt" type="text" maxlength="250" class="form-control" placeholder="Otomatis mengikuti nama penghargaan jika kosong">
+              </div>
+            </div>
+
+            <!-- Shared Ordering & Active Switch -->
+            <div class="row g-3 align-items-center pt-2 border-top">
+              <div class="col-12 col-sm-4">
+                <label for="cms-modal-sort-order" class="form-label small fw-semibold mb-1">Urutan Tampil</label>
+                <input id="cms-modal-sort-order" type="number" min="0" max="9999" value="1" class="form-control">
+              </div>
+              <div class="col-12 col-sm-8 pt-sm-3">
+                <div class="form-check form-switch">
+                  <input id="cms-modal-active" type="checkbox" class="form-check-input" checked>
+                  <label for="cms-modal-active" class="form-check-label fw-medium">Aktif (tampilkan di website publik)</label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" id="admin-cms-modal-cancel" class="btn btn-outline-secondary btn-sm">Batal</button>
+            <button type="submit" id="admin-cms-form-submit" class="btn btn-success btn-sm">
+              <i data-lucide="save" class="lucide-icon" aria-hidden="true"></i>
+              <span>Simpan</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Official A4 Printable PPDB Sheet (Zero h1-h6 inside) -->
+  <div id="ppdb-print-sheet" class="ppdb-print-sheet" aria-hidden="true"></div>
+
+  <!-- MODAL 1B: VERIFIKASI BUKTI PEMBAYARAN PPDB                            -->
+  <!-- ===================================================================== -->
+  <div
+    id="admin-payment-modal"
+    class="admin-modal-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="admin-payment-modal-title"
+    hidden
+  >
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header align-items-start gap-2">
+          <div class="min-w-0">
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+              <code id="admin-payment-modal-code" class="badge text-bg-light border text-success-emphasis fs-6">PAY-2026-0000</code>
+              <span id="admin-payment-modal-status-badge" class="badge text-bg-warning">Menunggu ACC</span>
+            </div>
+            <h2 id="admin-payment-modal-title" class="modal-title h5 fw-bold mb-0">Verifikasi Bukti Pembayaran</h2>
+          </div>
+          <button
+            type="button"
+            id="admin-payment-modal-close"
+            class="btn btn-outline-secondary admin-icon-btn ms-auto"
+            aria-label="Tutup modal verifikasi pembayaran"
+          >
+            <i data-lucide="x" class="lucide-icon" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <div class="modal-body p-3 p-sm-4">
+          <div id="admin-payment-alert" role="alert" class="alert alert-danger py-2 px-3 small mb-3" hidden></div>
+
+          <div id="admin-payment-info" class="card mb-3">
+            <div class="card-body py-2">
+              <dl id="admin-payment-info-dl" class="admin-detail-dl mb-0"></dl>
+            </div>
+          </div>
+
+          <!-- Inline Receipt Proof Preview -->
+          <div class="card card-outline card-info mb-3">
+            <div class="card-header d-flex flex-wrap align-items-center justify-content-between gap-2 py-2">
+              <span id="admin-payment-doc-title" class="fw-semibold small text-truncate">Bukti Pembayaran Transfer</span>
+              <div class="d-flex flex-wrap gap-2">
+                <a id="admin-payment-doc-open" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline-secondary btn-sm" hidden>Buka Tab Baru</a>
+                <button type="button" id="admin-payment-doc-download" class="btn btn-outline-primary btn-sm">Unduh Bukti</button>
+              </div>
+            </div>
+            <div id="admin-payment-doc-stage" class="card-body text-center bg-body-tertiary p-3">
+              <div class="spinner-border spinner-border-sm text-success me-2" role="status" aria-hidden="true"></div>
+              <span class="small text-body-secondary">Memuat pratinjau bukti pembayaran...</span>
+            </div>
+          </div>
+
+          <!-- Decision Controls -->
+          <div class="card card-outline card-success mb-0">
+            <div class="card-header py-2">
+              <h3 class="card-title h6 fw-bold mb-0">Keputusan Verifikasi Admin</h3>
+            </div>
+            <div class="card-body">
+              <div class="mb-3">
+                <label for="admin-payment-notes-input" class="form-label small fw-semibold">Catatan Admin (opsional untuk ACC, disarankan untuk Penolakan)</label>
+                <textarea id="admin-payment-notes-input" rows="2" maxlength="2000" class="form-control" placeholder="Contoh: Transfer masuk via BSI Rp ... terverifikasi. Atau: Foto bukti buram, mohon unggah ulang."></textarea>
+              </div>
+              <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                <div class="d-flex flex-wrap gap-2">
+                  <button type="button" id="admin-payment-approve-btn" class="btn btn-success btn-sm fw-semibold">
+                    <i data-lucide="check-circle-2" class="lucide-icon" aria-hidden="true"></i>
+                    <span>ACC / Setujui Pembayaran</span>
+                  </button>
+                  <button type="button" id="admin-payment-reject-btn" class="btn btn-outline-danger btn-sm fw-semibold">
+                    <i data-lucide="x-circle" class="lucide-icon" aria-hidden="true"></i>
+                    <span>Tolak Pembayaran</span>
+                  </button>
+                </div>
+                <a id="admin-payment-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline-success btn-sm fw-semibold" hidden>
+                  <i data-lucide="message-circle" class="lucide-icon" aria-hidden="true"></i>
+                  <span>Kirim Info via WhatsApp</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Live Region -->
+  <div id="toast-region" role="status" aria-live="polite"></div>
+
+  <script defer src="/assets/vendor/adminlte/bootstrap.bundle.min.js"></script>
+  <script defer src="/assets/vendor/adminlte/adminlte.min.js"></script>
+  <script defer src="/assets/js/vendor/lucide.min.js"></script>
+  <script defer src="/assets/js/main.js"></script>
+  <script defer src="/assets/js/api.js"></script>
+  <script defer src="/assets/js/admin.js"></script>
+  <script defer src="/assets/js/admin-cms.js"></script>
+  <script defer src="/assets/js/admin-payments.js"></script>
+</body>
+</html>

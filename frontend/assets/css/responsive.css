@@ -1,0 +1,120 @@
+/* Responsive refinements & breakpoint layouts (mobile-first) */
+
+@media (min-width: 640px) {
+  .facilities-track {
+    grid-auto-columns: calc(50% - 0.625rem);
+  }
+}
+
+@media (min-width: 1024px) {
+  .facilities-track {
+    grid-auto-columns: calc(33.333% - 0.875rem);
+  }
+}
+
+@media (max-width: 479px) {
+  .hero-highlight {
+    white-space: normal;
+  }
+
+  .floating-actions {
+    right: 1rem;
+    bottom: 1rem;
+  }
+}
+
+/* Scenery mobile refinements: keep small screens uncluttered and legible */
+@media (max-width: 639px) {
+  .hero-photo-section .tk-sun,
+  .hero-wash .tk-sun {
+    top: 3.6rem;
+    right: 0.35rem;
+    width: 48px;
+    opacity: 0.68;
+  }
+
+  .hero-photo-section .tk-cloud--1,
+  .hero-wash .tk-cloud--1 {
+    top: 4.5rem;
+    width: 78px;
+    opacity: 0.52;
+  }
+
+  .hero-photo-section .tk-cloud--1 {
+    opacity: 0.2;
+  }
+
+  .hero-photo-section .tk-cloud--2,
+  .hero-photo-section .tk-cloud--3,
+  .hero-wash .tk-cloud--2 {
+    display: none;
+  }
+
+  .tk-flora-cluster--right {
+    display: none;
+  }
+
+  /* Keep scroll peek-in ornaments crisp, compact, and out of text way on phones */
+  .tk-peek--top-right {
+    top: 0.65rem;
+    right: 0.65rem;
+  }
+
+  .tk-peek--top-left {
+    display: none;
+  }
+
+  .tk-peek--bottom-left {
+    left: 0.65rem;
+  }
+
+  .tk-peek--bottom-right {
+    right: 0.65rem;
+  }
+
+  .tk-peek--mid-left,
+  .tk-peek--mid-right {
+    display: none;
+  }
+
+  .tk-peek-svg--cloud {
+    width: 72px;
+    opacity: 0.85;
+  }
+
+  .tk-peek-svg--rainbow {
+    width: 82px;
+    opacity: 0.72;
+  }
+
+  .tk-peek-svg--grass {
+    width: 92px;
+  }
+
+  .tk-peek-svg--plane,
+  .tk-peek-svg--stars {
+    width: 64px;
+    opacity: 0.68;
+  }
+
+  .tk-bunting {
+    width: 116px;
+    opacity: 0.78;
+  }
+
+  .tk-bunting--top-right {
+    display: none;
+  }
+}
+
+@media (max-width: 1023px) {
+  .tk-accent-desktop-only {
+    display: none !important;
+  }
+}
+
+@media (max-width: 1199px) {
+  .tk-gutter-only {
+    display: none !important;
+  }
+}

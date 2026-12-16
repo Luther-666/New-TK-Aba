@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil Sekolah | Bustanul Athfal Aisyiyah Pacitan</title>
+  <meta name="description" content="Profil Bustanul Athfal Aisyiyah Pacitan: sejarah, visi & misi, tujuan pendidikan, filosofi pembelajaran, identitas lembaga, tenaga pendidik, fasilitas, serta keamanan lingkungan sekolah.">
+  <meta property="og:title" content="Profil Sekolah | Bustanul Athfal Aisyiyah Pacitan">
+  <meta property="og:description" content="Mengenal sejarah, visi misi, filosofi mendidik, tenaga pendidik, dan fasilitas Bustanul Athfal Aisyiyah Pacitan.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/images/hero/about-1.jpg">
+  <meta name="theme-color" content="#15803D">
+  <link rel="icon" type="image/png" href="assets/favicon/favicon.png">
+
+  <script>document.documentElement.classList.add('js');</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind.config.js"></script>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body data-page="profil" class="bg-white text-ink antialiased">
+  <a href="#main" class="skip-link">Lewati ke konten utama</a>
+
+  <!-- Navbar -->
+  <header id="site-header" class="site-header is-solid fixed top-0 inset-x-0 z-40">
+    <nav aria-label="Navigasi utama" class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 h-16 lg:h-20 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 shrink-0 rounded-md focus-ring">
+        <img src="assets/images/logo/logo-aisyiyah.png" alt="Logo Bustanul Athfal Aisyiyah Pacitan" width="42" height="40" class="w-9 h-9 lg:w-10 lg:h-10 object-contain shrink-0">
+        <div>
+          <span class="block font-display font-extrabold text-sm sm:text-base lg:text-lg leading-tight text-ink">Bustanul Athfal</span>
+          <span class="block text-xs font-semibold text-sage-700 leading-tight">Aisyiyah Pacitan</span>
+        </div>
+      </a>
+
+      <ul class="hidden lg:flex items-center gap-3.5 xl:gap-5">
+        <li><a href="index.html" class="nav-link" data-nav="beranda">Beranda</a></li>
+        <li class="relative">
+          <button
+            type="button"
+            id="nav-profil-trigger"
+            class="nav-link"
+            data-nav="profil"
+            aria-expanded="false"
+            aria-controls="nav-profil-menu"
+          >
+            <span>Profil Sekolah</span>
+            <i data-lucide="chevron-down" data-chevron class="w-4 h-4 transition-transform duration-200" aria-hidden="true"></i>
+          </button>
+          <div id="nav-profil-menu" class="nav-dropdown-panel absolute left-0 top-full mt-2 w-64 p-2 z-50" hidden>
+            <ul class="space-y-1">
+              <li><a href="#sejarah" class="block px-3.5 py-2.5 rounded-sm text-sm font-medium text-ink hover:bg-sage-50 hover:text-sage-700 transition-colors">Sejarah &amp; Identitas</a></li>
+              <li><a href="#visi-misi" class="block px-3.5 py-2.5 rounded-sm text-sm font-medium text-ink hover:bg-sage-50 hover:text-sage-700 transition-colors">Visi &amp; Misi</a></li>
+              <li><a href="#sekolah-ramah-anak" class="block px-3.5 py-2.5 rounded-sm text-sm font-medium text-ink hover:bg-sage-50 hover:text-sage-700 transition-colors">Sekolah Ramah Anak</a></li>
+              <li><a href="#lorong-ruangan" class="block px-3.5 py-2.5 rounded-sm text-sm font-medium text-ink hover:bg-sage-50 hover:text-sage-700 transition-colors">Lorong &amp; Ruangan Kelas</a></li>
+              <li><a href="#tenaga-pendidik" class="block px-3.5 py-2.5 rounded-sm text-sm font-medium text-ink hover:bg-sage-50 hover:text-sage-700 transition-colors">Tenaga Pendidik</a></li>
+              <li><a href="#fasilitas" class="block px-3.5 py-2.5 rounded-sm text-sm font-medium text-ink hover:bg-sage-50 hover:text-sage-700 transition-colors">Fasilitas Sekolah</a></li>
+              <li class="pt-1 mt-1 border-t border-sage-100"><a href="berita.html" class="block px-3.5 py-2.5 rounded-sm text-sm font-medium text-ink hover:bg-sage-50 hover:text-sage-700 transition-colors">Berita &amp; Pengumuman</a></li>
+            </ul>
+          </div>
+        </li>
+        <li><a href="akademik.html" class="nav-link" data-nav="akademik">Program Pembelajaran</a></li>
+        <li><a href="galeri.html" class="nav-link" data-nav="galeri">Galeri</a></li>
+        <li><a href="prestasi.html" class="nav-link" data-nav="prestasi">Prestasi</a></li>
+        <li><a href="ppdb.html" class="nav-link" data-nav="ppdb">Pendaftaran</a></li>
+        <li><a href="index.html#kontak" class="nav-link" data-nav="kontak">Kontak</a></li>
+      </ul>
+
+      <div class="hidden xl:flex items-center gap-3 shrink-0">
+        <a href="ppdb.html#formulir-ppdb" class="btn btn-accent btn-sm whitespace-nowrap">Daftar</a>
+      </div>
+
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full bg-transparent text-ink hover:bg-ink/5 transition-colors"
+        aria-label="Buka menu navigasi"
+        aria-expanded="false"
+        aria-controls="mobile-menu-drawer"
+      >
+        <i data-lucide="menu" class="w-6 h-6" aria-hidden="true"></i>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-menu-backdrop" class="mobile-drawer-backdrop fixed inset-0 z-50 bg-ink/50 lg:hidden" hidden></div>
+  <div
+    id="mobile-menu-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Menu navigasi"
+    class="mobile-drawer-panel fixed inset-y-0 right-0 z-50 w-full max-w-sm bg-white shadow-lift flex flex-col lg:hidden"
+    hidden
+  >
+    <div class="flex items-center justify-between px-5 h-16 border-b border-sage-100">
+      <div class="flex items-center gap-2.5">
+        <img src="assets/images/logo/logo-aisyiyah.png" alt="Logo Bustanul Athfal Aisyiyah Pacitan" width="36" height="34" class="w-9 h-9 object-contain shrink-0">
+        <div>
+          <span class="block font-display font-extrabold text-sm leading-tight text-ink">Bustanul Athfal</span>
+          <span class="block text-xs font-semibold text-sage-700 leading-tight">Aisyiyah Pacitan</span>
+        </div>
+      </div>
+      <button
+        type="button"
+        id="mobile-menu-close"
+        class="inline-flex items-center justify-center w-11 h-11 rounded-full border border-sage-200 text-ink hover:bg-sage-50"
+        aria-label="Tutup menu"
+      >
+        <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto px-5 py-6">
+      <ul class="space-y-1.5">
+        <li><a href="index.html" data-nav="beranda" class="block px-3.5 py-2.5 rounded-sm text-base font-medium text-ink hover:bg-sage-50">Beranda</a></li>
+        <li>
+          <button
+            type="button"
+            id="mobile-profil-trigger"
+            class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-sm text-base font-medium text-ink hover:bg-sage-50"
+            aria-expanded="false"
+            aria-controls="mobile-profil-panel"
+          >
+            <span>Profil Sekolah</span>
+            <i data-lucide="chevron-down" data-chevron class="w-4 h-4 transition-transform duration-200" aria-hidden="true"></i>
+          </button>
+          <ul id="mobile-profil-panel" class="mt-1 ml-4 pl-3 border-l-2 border-sage-100 space-y-1" hidden>
+            <li><a href="#sejarah" class="block px-3 py-2 rounded-sm text-sm text-muted hover:text-sage-700 hover:bg-sage-50">Sejarah &amp; Identitas</a></li>
+            <li><a href="#visi-misi" class="block px-3 py-2 rounded-sm text-sm text-muted hover:text-sage-700 hover:bg-sage-50">Visi &amp; Misi</a></li>
+            <li><a href="#sekolah-ramah-anak" class="block px-3 py-2 rounded-sm text-sm text-muted hover:text-sage-700 hover:bg-sage-50">Sekolah Ramah Anak</a></li>
+            <li><a href="#lorong-ruangan" class="block px-3 py-2 rounded-sm text-sm text-muted hover:text-sage-700 hover:bg-sage-50">Lorong &amp; Ruangan Kelas</a></li>
+            <li><a href="#tenaga-pendidik" class="block px-3 py-2 rounded-sm text-sm text-muted hover:text-sage-700 hover:bg-sage-50">Tenaga Pendidik</a></li>
+            <li><a href="#fasilitas" class="block px-3 py-2 rounded-sm text-sm text-muted hover:text-sage-700 hover:bg-sage-50">Fasilitas Sekolah</a></li>
+          </ul>
+        </li>
+        <li><a href="akademik.html" data-nav="akademik" class="block px-3.5 py-2.5 rounded-sm text-base font-medium text-ink hover:bg-sage-50">Program Pembelajaran</a></li>
+        <li><a href="galeri.html" data-nav="galeri" class="block px-3.5 py-2.5 rounded-sm text-base font-medium text-ink hover:bg-sage-50">Galeri</a></li>
+        <li><a href="prestasi.html" data-nav="prestasi" class="block px-3.5 py-2.5 rounded-sm text-base font-medium text-ink hover:bg-sage-50">Prestasi</a></li>
+        <li><a href="ppdb.html" data-nav="ppdb" class="block px-3.5 py-2.5 rounded-sm text-base font-medium text-ink hover:bg-sage-50">Pendaftaran</a></li>
+        <li><a href="berita.html" data-nav="berita" class="block px-3.5 py-2.5 rounded-sm text-base font-medium text-ink hover:bg-sage-50">Berita Sekolah</a></li>
+        <li><a href="index.html#kontak" data-nav="kontak" class="block px-3.5 py-2.5 rounded-sm text-base font-medium text-ink hover:bg-sage-50">Kontak</a></li>
+      </ul>
+    </div>
+
+    <div class="p-5 border-t border-sage-100 space-y-3 bg-cream/70">
+      <a href="ppdb.html" class="btn btn-accent w-full">Daftar Sekarang</a>
+      <a href="#" data-wa class="btn btn-secondary w-full">
+        <i data-lucide="message-circle" class="w-4 h-4 text-sage-700" aria-hidden="true"></i>
+        <span>Tanya via WhatsApp</span>
+      </a>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- Page Hero & Breadcrumb (Mode 1: Hero Wash) -->
+    <section class="hero-wash pt-24 pb-12 sm:pt-28 lg:pt-32 lg:pb-16 border-b border-sage-200/70">
+      <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+        <nav aria-label="Breadcrumb" class="mb-6">
+          <ol class="flex items-center gap-2 text-sm text-ink/75">
+            <li><a href="index.html" class="hover:text-sage-700 transition-colors">Beranda</a></li>
+            <li aria-hidden="true"><i data-lucide="chevron-right" class="w-4 h-4"></i></li>
+            <li aria-current="page" class="font-semibold text-sage-700">Profil Sekolah</li>
+          </ol>
+        </nav>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7">
+            <span class="chip chip-white mb-3">
+              <i data-lucide="heart-handshake" class="w-4 h-4 text-sage-700" aria-hidden="true"></i>
+              <span>Sekolah Ramah Anak</span>
+            </span>
+            <h1>Mengenal Bustanul Athfal Aisyiyah Pacitan</h1>
+            <p class="mt-4 text-base sm:text-lg text-ink/80 max-w-2xl">
+              Taman kanak-kanak di bawah naungan organisasi 'Aisyiyah yang berkhidmat menumbuhkan generasi ceria, berakhlak mulia, sehat, dan cinta belajar sejak usia dini di Kabupaten Pacitan.
+            </p>
+            <div class="mt-4 flex flex-wrap items-center gap-2 text-sm">
+              <span class="slogan-pill-bisa">Bisa</span>
+              <span class="slogan-pill-hebat">Hebat</span>
+              <span class="slogan-pill-gembira">Gembira</span>
+              <span class="slogan-pill-siap">Siap Bersekolah</span>
+            </div>
+            <div class="mt-6 flex flex-wrap gap-2.5">
+              <a href="#sejarah" class="chip chip-white min-h-[44px] px-4 hover:bg-sage-50">Sejarah</a>
+              <a href="#visi-misi" class="chip chip-white min-h-[44px] px-4 hover:bg-sage-50">Visi &amp; Misi</a>
+              <a href="#sekolah-ramah-anak" class="chip chip-white min-h-[44px] px-4 hover:bg-sage-50">Sekolah Ramah Anak</a>
+              <a href="#lorong-ruangan" class="chip chip-white min-h-[44px] px-4 hover:bg-sage-50">Lorong &amp; Ruangan</a>
+              <a href="#tenaga-pendidik" class="chip chip-white min-h-[44px] px-4 hover:bg-sage-50">Tenaga Pendidik</a>
+              <a href="#fasilitas" class="chip chip-white min-h-[44px] px-4 hover:bg-sage-50">Fasilitas</a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="rounded-lg overflow-hidden border border-sage-200 bg-cream">
+              <img
+                src="assets/images/hero/about-1.jpg"
+                alt="Guru Bustanul Athfal Aisyiyah Pacitan mendampingi anak-anak membaca buku cerita bersama"
+                width="1200"
+                height="896"
+                fetchpriority="high"
+                class="w-full aspect-[4/3] object-cover"
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sejarah Sekolah -->
+    <section id="sejarah" class="py-12 sm:py-16 lg:py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <div class="lg:col-span-7">
+            <p class="eyebrow">Sejarah Singkat</p>
+            <h2 class="mt-3">Sejarah Singkat RA Bustanul Athfal 'Aisyiyah Pacitan</h2>
+            <p class="mt-4 text-muted leading-relaxed">
+              Awal berdirinya TK 'Aisyiyah Bustanul Athfal menggunakan nama <strong>Frobel</strong> dari bahasa Belanda. Lembaga ini didirikan sejak tahun <strong>1919</strong> di Kota Yogyakarta oleh Persyarikatan Muhammadiyah dan dikelola oleh 'Aisyiyah, yang berarti <strong>&ldquo;Sekolah Anak&rdquo;</strong>. TK ini merupakan amal usaha tertua sekaligus lembaga pendidikan pribumi pertama untuk anak-anak, dengan pendirinya <strong>Nyi Walidah</strong> (istri K.H. Ahmad Dahlan, pendiri Muhammadiyah). Pada Muktamar Muhammadiyah tahun <strong>1924</strong>, namanya diresmikan menjadi Taman Kanak-Kanak 'Aisyiyah Bustanul Athfal atau disingkat <strong>TK ABA</strong>.
+            </p>
+            <p class="mt-4 text-muted leading-relaxed">
+              Cikal bakal Bustanul Athfal 'Aisyiyah Pacitan berdiri sejak <strong>30 April 1954</strong> dengan nama <strong>TK Mardi Siwi</strong> hingga tahun 1971 di bawah yayasan Islam, kemudian berganti nama menjadi 'Aisyiyah Bustanul Athfal di bawah yayasan Pimpinan Daerah 'Aisyiyah Pacitan. Berdasarkan Surat Tanda Terdaftar Pimpinan Pusat 'Aisyiyah Bagian Pendidikan &amp; Pengajaran, namanya berganti menjadi Taman Kanak-Kanak <strong>&ldquo;Bustanul Athfal 'Aisyiyah Pacitan&rdquo;</strong> yang berkedudukan di Jl. Imam Bonjol No. 9 Pacitan. Selanjutnya lembaga ini termasuk dalam Lingkungan Pimpinan 'Aisyiyah Bagian Pendidikan dan Pengajaran Daerah Pacitan Wilayah Jawa Timur sejak <strong>8 Shafar 1393 H</strong> bertepatan dengan <strong>13 Maret 1973 M</strong>, dan terdaftar di Pimpinan Pusat 'Aisyiyah Bagian Pendidikan &amp; Pengajaran dengan Nomor <strong>C-193/A/III/73</strong>.
+            </p>
+            <p class="mt-4 text-muted leading-relaxed">
+              Selama masa tersebut, TK 'Aisyiyah Bustanul Athfal berada di bawah Dinas Pendidikan dan Kebudayaan Kabupaten Pacitan. Selanjutnya atas permintaan Kepala Kantor Departemen Agama saat itu, <strong>Bpk. Soenhadji (alm)</strong>, TK Bustanul Athfal 'Aisyiyah masuk di bawah pembinaan Departemen Agama Republik Indonesia berdasarkan Piagam Nomor <strong>W.m.06.02/997/Ket./1984</strong>. Melalui piagam atas nama Menteri Agama Republik Indonesia yang ditandatangani Kepala Kantor Wilayah Departemen Agama Provinsi Jawa Timur, Kepala Bidang Pembinaan Pengurus Agama Islam, <strong>Drs. Abdul Fatah</strong>, lembaga ini memperoleh Piagam Terdaftar dan berubah nama menjadi <strong>BA 'Aisyiyah Pacitan</strong>.
+            </p>
+          </div>
+
+          <div class="lg:col-span-5 space-y-5">
+            <div class="rounded-lg overflow-hidden border border-sage-200 bg-cream">
+              <img
+                src="assets/images/hero/about-2.jpg"
+                alt="Anak-anak Bustanul Athfal Aisyiyah Pacitan berlatih doa harian bersama guru di ruang kelas"
+                width="1200"
+                height="896"
+                decoding="async"
+                class="w-full aspect-[4/3] object-cover"
+              >
+            </div>
+
+            <aside class="rounded-lg border border-sage-200 bg-cream/70 p-5 sm:p-6" aria-label="Tonggak Sejarah Sekolah">
+              <p class="text-xs font-bold uppercase tracking-wider text-sage-700">Tonggak Sejarah</p>
+              <ol class="mt-4 space-y-3 text-sm">
+                <li class="flex items-start gap-3">
+                  <span class="shrink-0 inline-flex items-center justify-center rounded bg-sun/70 px-2.5 py-0.5 text-xs font-bold text-ink">1919</span>
+                  <span class="text-muted">TK Frobel didirikan di Yogyakarta oleh Muhammadiyah / 'Aisyiyah (Nyi Walidah).</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="shrink-0 inline-flex items-center justify-center rounded bg-sage-100 px-2.5 py-0.5 text-xs font-bold text-sage-800">1924</span>
+                  <span class="text-muted">Diresmikan pada Muktamar Muhammadiyah menjadi TK 'Aisyiyah Bustanul Athfal (TK ABA).</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="shrink-0 inline-flex items-center justify-center rounded bg-peach/70 px-2.5 py-0.5 text-xs font-bold text-ink">1954</span>
+                  <span class="text-muted">30 April 1954: Cikal bakal berdiri di Pacitan bernama TK Mardi Siwi (hingga 1971).</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="shrink-0 inline-flex items-center justify-center rounded bg-sage-100 px-2.5 py-0.5 text-xs font-bold text-sage-800">1973</span>
+                  <span class="text-muted">13 Maret 1973 (8 Shafar 1393 H): Terdaftar di PP 'Aisyiyah No. C-193/A/III/73.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="shrink-0 inline-flex items-center justify-center rounded bg-sun/70 px-2.5 py-0.5 text-xs font-bold text-ink">1984</span>
+                  <span class="text-muted">Piagam Terdaftar Depag RI No. W.m.06.02/997/Ket./1984, resmi menjadi BA 'Aisyiyah Pacitan.</span>
+                </li>
+              </ol>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visi & Misi + Tujuan + Filosofi -->
+    <section id="visi-misi" class="py-12 sm:py-16 lg:py-20 bg-cream">
+      <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+        <div class="section-head">
+          <p class="eyebrow">Arah Pendidikan</p>
+          <h2 class="mt-2">Visi, Misi, Tujuan &amp; Filosofi Belajar</h2>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <article class="lg:col-span-5 rounded-md bg-sage-600 text-white p-7 sm:p-8 flex flex-col justify-between">
+            <div>
+              <span class="chip chip-sun">Visi Sekolah</span>
+              <h3 class="mt-5 text-2xl font-bold text-white leading-snug">
+                &ldquo;Membentuk tunas bangsa yang beriman, berakhlak mulia, sehat, ceria, kreatif, dan mandiri sesuai nilai Islam.&rdquo;
+              </h3>
+            </div>
+            <p class="mt-6 pt-5 border-t border-white/15 text-xs text-white/85">
+              Arah pendidikan Bustanul Athfal 'Aisyiyah Pacitan berlandaskan nilai keislaman dan Kurikulum Merdeka.
+            </p>
+          </article>
+
+          <article class="lg:col-span-7 card p-7 sm:p-8">
+            <span class="chip chip-sage">Misi Sekolah</span>
+            <h3 class="mt-4">Langkah Nyata Sehari-hari</h3>
+            <ol class="mt-4 space-y-3 text-sm sm:text-base text-muted list-decimal list-inside">
+              <li>Menanamkan keimanan, doa harian, adab islami, dan cinta Al-Qur'an sejak usia dini melalui keteladanan.</li>
+              <li>Menyelenggarakan pembelajaran aktif, bermakna, dan menyenangkan berbasis bermain serta eksplorasi lingkungan.</li>
+              <li>Mengembangkan potensi kognitif, bahasa, seni, sosial-emosional, dan motorik anak secara seimbang.</li>
+              <li>Membangun kemitraan yang erat, hangat, dan terbuka antara guru, orang tua, dan masyarakat Pacitan.</li>
+            </ol>
+          </article>
+        </div>
+
+        <!-- Tujuan & Filosofi -->
+        <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article class="card p-6">
+            <span class="w-11 h-11 rounded-sm bg-sun/55 text-ink flex items-center justify-center">
+              <i data-lucide="heart-handshake" class="w-5 h-5" aria-hidden="true"></i>
+            </span>
+            <h3 class="mt-4">Keteladanan Adab &amp; Ibadah</h3>
+            <p class="mt-2 text-sm text-muted">
+              Anak belajar dari teladan sehari-hari: guru mencontohkan sikap santun, jujur, dan gemar berbagi di setiap kegiatan kelas.
+            </p>
+          </article>
+
+          <article class="card p-6">
+            <span class="w-11 h-11 rounded-sm bg-peach/55 text-ink flex items-center justify-center">
+              <i data-lucide="puzzle" class="w-5 h-5" aria-hidden="true"></i>
+            </span>
+            <h3 class="mt-4">Bermain yang Bermakna</h3>
+            <p class="mt-2 text-sm text-muted">
+              Dunia anak adalah bermain. Setiap balok, gambar, cerita, dan kegiatan luar ruang dirancang menstimulasi rasa ingin tahu anak tanpa tekanan.
+            </p>
+          </article>
+
+          <article class="card p-6">
+            <span class="w-11 h-11 rounded-sm bg-sage-100 text-sage-700 flex items-center justify-center">
+              <i data-lucide="users" class="w-5 h-5" aria-hidden="true"></i>
+            </span>
+            <h3 class="mt-4">Kemitraan Keluarga</h3>
+            <p class="mt-2 text-sm text-muted">
+              Pendidikan di sekolah dan di rumah berjalan beriringan melalui komunikasi perkembangan anak yang rutin antara pendidik dan wali murid.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Konsep Sekolah Ramah Anak -->
+    <section id="sekolah-ramah-anak" class="py-12 sm:py-16 lg:py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+        <div class="section-head">
+          <p class="eyebrow">Identitas &amp; Nilai Utama</p>
+          <h2 class="mt-2">Konsep Sekolah Ramah Anak</h2>
+          <p>Bustanul Athfal Aisyiyah Pacitan berkomitmen menjadi rumah kedua yang hangat, aman, dan menghargai hak setiap anak untuk tumbuh bahagia.</p>
+        </div>
+
+        <div class="tricolor-accent-bar mt-6 mb-8"></div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-5">
+          <article class="card card-hover p-5 border-t-4 border-t-sage-600">
+            <span class="w-10 h-10 rounded-sm bg-sage-100 text-sage-700 flex items-center justify-center">
+              <i data-lucide="shield-check" class="w-5 h-5" aria-hidden="true"></i>
+            </span>
+            <h3 class="mt-3.5 text-base font-bold">Aman &amp; Nyaman</h3>
+            <p class="mt-1.5 text-sm text-muted">Lingkungan belajar yang aman, bersih, dan nyaman untuk bermain maupun bereksplorasi.</p>
+          </article>
+
+          <article class="card card-hover p-5 border-t-4 border-t-sun">
+            <span class="w-10 h-10 rounded-sm bg-sun-soft text-ink flex items-center justify-center">
+              <i data-lucide="sparkles" class="w-5 h-5" aria-hidden="true"></i>
+            </span>
+            <h3 class="mt-3.5 text-base font-bold">Menghargai Karakter Anak</h3>
+            <p class="mt-1.5 text-sm text-muted">Menghargai setiap karakter, minat, dan kemampuan unik masing-masing peserta didik.</p>
+          </article>
+
+          <article class="card card-hover p-5 border-t-4 border-t-accent-500">
+            <span class="w-10 h-10 rounded-sm bg-peach text-accent-700 flex items-center justify-center">
+              <i data-lucide="smile" class="w-5 h-5" aria-hidden="true"></i>
+            </span>
+            <h3 class="mt-3.5 text-base font-bold">Menyenangkan &amp; Inklusif</h3>
+            <p class="mt-1.5 text-sm text-muted">Pembelajaran yang menyenangkan, penuh kasih, dan tidak diskriminatif bagi seluruh anak.</p>
+          </article>
+
+          <article class="card card-hover p-5 border-t-4 border-t-sun">
+            <span class="w-10 h-10 rounded-sm bg-sun-soft text-ink flex items-center justify-center">
+              <i data-lucide="lightbulb" class="w-5 h-5" aria-hidden="true"></i>
+            </span>
+            <h3 class="mt-3.5 text-base font-bold">Kreatif, Mandiri &amp; Percaya Diri</h3>
+            <p class="mt-1.5 text-sm text-muted">Mendorong kreativitas, kemandirian sehari-hari, serta rasa percaya diri anak sejak dini.</p>
+          </article>
+
+          <article class="card card-hover p-5 border-t-4 border-t-sage-600 md:col-span-2 lg:col-span-1">
+            <span class="w-10 h-10 rounded-sm bg-sage-100 text-sage-700 flex items-center justify-center">
+              <i data-lucide="users" class="w-5 h-5" aria-hidden="true"></i>
+            </span>
+            <h3 class="mt-3.5 text-base font-bold">Sinergi Positif</h3>
+            <p class="mt-1.5 text-sm text-muted">Membangun hubungan yang positif dan komunikatif antara guru, anak, dan orang tua.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Identitas Sekolah + Kepala Sekolah -->
+    <section id="identitas" class="py-12 sm:py-16 lg:py-20 bg-cream">
+      <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Identitas Lembaga -->
+          <div class="lg:col-span-7 card p-6 sm:p-8">
+            <p class="eyebrow">Data Lembaga</p>
+            <h2 class="mt-2 text-2xl sm:text-3xl">Identitas Resmi Sekolah</h2>
+            <p class="mt-2 text-sm text-muted">Informasi kelembagaan resmi di bawah naungan organisasi 'Aisyiyah Kabupaten Pacitan.</p>
+
+            <dl class="mt-6 divide-y divide-sage-100 text-sm">
+              <div class="py-3 grid grid-cols-1 sm:grid-cols-3 gap-1">
+                <dt class="font-medium text-muted">Nama Sekolah</dt>
+                <dd class="sm:col-span-2 font-semibold text-ink">Bustanul Athfal Aisyiyah Pacitan</dd>
+              </div>
+              <div class="py-3 grid grid-cols-1 sm:grid-cols-3 gap-1">
+                <dt class="font-medium text-muted">Jenjang / Bentuk</dt>
+                <dd class="sm:col-span-2 font-semibold text-ink">Taman Kanak-Kanak (PAUD Formal)</dd>
+              </div>
+              <div class="py-3 grid grid-cols-1 sm:grid-cols-3 gap-1">
+                <dt class="font-medium text-muted">Penyelenggara</dt>
+                <dd class="sm:col-span-2 font-semibold text-ink">Pimpinan Cabang / Daerah 'Aisyiyah Pacitan</dd>
+              </div>
+              <div class="py-3 grid grid-cols-1 sm:grid-cols-3 gap-1">
+                <dt class="font-medium text-muted">Cikal Bakal Berdiri</dt>
+                <dd class="sm:col-span-2 font-semibold text-ink">30 April 1954 (TK Mardi Siwi)</dd>
+              </div>
+              <div class="py-3 grid grid-cols-1 sm:grid-cols-3 gap-1">
+                <dt class="font-medium text-muted">Piagam Terdaftar</dt>
+                <dd class="sm:col-span-2 font-semibold text-ink">Depag RI No. W.m.06.02/997/Ket./1984 &amp; PP 'Aisyiyah No. C-193/A/III/73</dd>
+              </div>
+              <div class="py-3 grid grid-cols-1 sm:grid-cols-3 gap-1">
+                <dt class="font-medium text-muted">Status</dt>
+                <dd class="sm:col-span-2 font-semibold text-ink">Lembaga PAUD / RA Formal Terdaftar (Pembinaan Kementerian Agama RI)</dd>
+              </div>
+              <div class="py-3 grid grid-cols-1 sm:grid-cols-3 gap-1">
+                <dt class="font-medium text-muted">Alamat</dt>
+                <dd class="sm:col-span-2 font-semibold text-ink">Jl. H. Samanhudi No. 05, Kelurahan Pacitan, Kecamatan Pacitan, Kabupaten Pacitan, Jawa Timur 63511</dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Profil Kepala Sekolah -->
+          <div class="lg:col-span-5 card p-6 sm:p-8 bg-cream/60">
+            <p class="eyebrow">Pimpinan Sekolah</p>
+            <h2 class="mt-2 text-2xl sm:text-3xl">Kepala Sekolah</h2>
+
+            <div id="profil-principal-card" class="mt-6 flex flex-col items-center text-center p-6 rounded-md bg-white border border-sage-200">
+              <div class="w-24 h-24 rounded-full bg-cream border border-sage-200 flex items-center justify-center text-sage-600">
+                <i data-lucide="user-round" class="w-10 h-10" aria-hidden="true"></i>
+              </div>
+              <h3 class="mt-4">Pimpinan Sekolah</h3>
+              <p class="text-xs font-semibold text-sage-700 mt-1">Kepala Bustanul Athfal Aisyiyah Pacitan</p>
+              <p class="mt-3 text-sm text-muted">
+                Memimpin pengelolaan pembelajaran Kurikulum Merdeka, pembinaan nilai keislaman, serta koordinasi layanan wali murid bersama tim pendidik.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tenaga Pendidik -->
+    <section id="tenaga-pendidik" class="py-12 sm:py-16 lg:py-20 bg-cream">
+      <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+        <div class="section-head">
+          <p class="eyebrow">Pendidik &amp; Pembimbing</p>
+          <h2 id="teachers-heading" class="mt-2">Tim Tenaga Pendidik</h2>
+          <p id="teachers-subtitle">Para guru pendamping yang sabar, komunikatif, dan berpengalaman dalam mendampingi tumbuh kembang anak usia 4-6 tahun di setiap kelompok belajar.</p>
+        </div>
+
+        <div id="profil-teachers-grid" class="mt-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5 max-w-5xl mx-auto">
+          <article class="teacher-card teacher-card--no-photo" tabindex="0">
+            <div class="teacher-card-placeholder">
+              <span class="teacher-card-placeholder-icon">
+                <i data-lucide="user-round" class="w-8 h-8" aria-hidden="true"></i>
+              </span>
+            </div>
+            <div class="teacher-card-overlay">
+              <span class="teacher-card-role-pill">Wali Kelas Kelompok A1</span>
+              <h3 class="teacher-card-overlay-name">Pendamping Kelas A1</h3>
+              <span class="teacher-card-overlay-bar" aria-hidden="true"></span>
+              <p class="teacher-card-overlay-desc">Pendampingan adaptasi dini, kemandirian, dan bermain sensori.</p>
+            </div>
+          </article>
+
+          <article class="teacher-card teacher-card--no-photo" tabindex="0">
+            <div class="teacher-card-placeholder">
+              <span class="teacher-card-placeholder-icon">
+                <i data-lucide="user-round" class="w-8 h-8" aria-hidden="true"></i>
+              </span>
+            </div>
+            <div class="teacher-card-overlay">
+              <span class="teacher-card-role-pill">Wali Kelas Kelompok A2</span>
+              <h3 class="teacher-card-overlay-name">Pendamping Kelas A2</h3>
+              <span class="teacher-card-overlay-bar" aria-hidden="true"></span>
+              <p class="teacher-card-overlay-desc">Pembiasaan doa harian, motorik halus, dan interaksi sosial.</p>
+            </div>
+          </article>
+
+          <article class="teacher-card teacher-card--no-photo" tabindex="0">
+            <div class="teacher-card-placeholder">
+              <span class="teacher-card-placeholder-icon">
+                <i data-lucide="user-round" class="w-8 h-8" aria-hidden="true"></i>
+              </span>
+            </div>
+            <div class="teacher-card-overlay">
+              <span class="teacher-card-role-pill">Wali Kelas Kelompok B1</span>
+              <h3 class="teacher-card-overlay-name">Pendamping Kelas B1</h3>
+              <span class="teacher-card-overlay-bar" aria-hidden="true"></span>
+              <p class="teacher-card-overlay-desc">Penguatan pra-literasi, pra-numerasi, dan kesiapan SD.</p>
+            </div>
+          </article>
+
+          <article class="teacher-card teacher-card--no-photo" tabindex="0">
+            <div class="teacher-card-placeholder">
+              <span class="teacher-card-placeholder-icon">
+                <i data-lucide="user-round" class="w-8 h-8" aria-hidden="true"></i>
+              </span>
+            </div>
+            <div class="teacher-card-overlay">
+              <span class="teacher-card-role-pill">Pendamping Tahfidz &amp; Sentra</span>
+              <h3 class="teacher-card-overlay-name">Pembimbing Ibadah &amp; Tahfidz</h3>
+              <span class="teacher-card-overlay-bar" aria-hidden="true"></span>
+              <p class="teacher-card-overlay-desc">Bimbingan surat pendek Juz 'Amma dan praktik ibadah harian.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Foto Lorong & Informasi Ruangan Kelas -->
+    <section id="lorong-ruangan" class="py-12 sm:py-16 lg:py-20 bg-cream">
+      <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5">
+            <p class="eyebrow">Lingkungan &amp; Ruangan</p>
+            <h2 data-hallway-title class="mt-2">Lorong &amp; Lingkungan Ruangan Kelas</h2>
+            <p data-hallway-subtitle class="mt-3 text-sm sm:text-base text-muted">
+              Suasana lorong yang bersih, terang, dan tertata rapi menyambut anak-anak setiap pagi menuju ruang belajar yang aman dan ramah anak.
+            </p>
+          </div>
+          <div class="lg:col-span-7">
+            <div data-hallway-photo-slot class="aspect-[16/9] rounded-lg overflow-hidden border border-sage-200 shadow-soft bg-white">
+              <div class="w-full h-full min-h-[240px] bg-gradient-to-br from-peach/70 via-sun-soft/55 to-sage-100/80 p-8 flex flex-col items-center justify-center text-center">
+                <span class="w-14 h-14 rounded-2xl bg-white border border-sage-200 text-sage-700 flex items-center justify-center">
+                  <i data-lucide="camera" class="w-7 h-7" aria-hidden="true"></i>
+                </span>
+                <span class="mt-3 chip chip-white">Slot Foto Asli Sekolah</span>
+                <p class="mt-2.5 font-display font-bold text-base sm:text-lg text-ink">Foto Lorong Sekolah Siap Ditampilkan</p>
+                <p class="mt-1 text-xs sm:text-sm text-muted max-w-md">Dokumentasi asli lorong dan lingkungan sekolah dapat diunggah langsung melalui Panel Admin sekolah.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div data-hallway-rooms-grid class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <article class="card card-hover p-5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="w-10 h-10 rounded-sm bg-sage-50 border border-sage-200 text-sage-700 flex items-center justify-center shrink-0">
+                <i data-lucide="door-open" class="w-5 h-5" aria-hidden="true"></i>
+              </span>
+              <span class="chip chip-sun">Usia 4-5 Tahun</span>
+            </div>
+            <h3 class="mt-4 text-base font-bold text-ink">Ruang Kelas Kelompok A</h3>
+            <p class="mt-1.5 text-sm text-muted">Ruang belajar ceria dengan meja-kursi proporsional anak, area bermain balok, dan rak alat peraga yang mudah dijangkau.</p>
+          </article>
+
+          <article class="card card-hover p-5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="w-10 h-10 rounded-sm bg-sage-50 border border-sage-200 text-sage-700 flex items-center justify-center shrink-0">
+                <i data-lucide="sparkles" class="w-5 h-5" aria-hidden="true"></i>
+              </span>
+              <span class="chip chip-sage">Usia 5-6 Tahun</span>
+            </div>
+            <h3 class="mt-4 text-base font-bold text-ink">Ruang Kelas Kelompok B</h3>
+            <p class="mt-1.5 text-sm text-muted">Ruang belajar aktif untuk penguatan pra-literasi, sains sederhana, proyek tematik, dan kesiapan memasuki Sekolah Dasar.</p>
+          </article>
+
+          <article class="card card-hover p-5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="w-10 h-10 rounded-sm bg-sage-50 border border-sage-200 text-sage-700 flex items-center justify-center shrink-0">
+                <i data-lucide="book-open" class="w-5 h-5" aria-hidden="true"></i>
+              </span>
+              <span class="chip chip-peach">Program Religius</span>
+            </div>
+            <h3 class="mt-4 text-base font-bold text-ink">Mushola Mini</h3>
+            <p class="mt-1.5 text-sm text-muted">Ruang ibadah berskala anak yang bersih dan tenang untuk pembiasaan wudhu, shalat dhuha, dan hafalan doa harian.</p>
+          </article>
+
+          <article class="card card-hover p-5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="w-10 h-10 rounded-sm bg-sage-50 border border-sage-200 text-sage-700 flex items-center justify-center shrink-0">
+                <i data-lucide="trees" class="w-5 h-5" aria-hidden="true"></i>
+              </span>
+              <span class="chip chip-sun">Literasi Dini</span>
+            </div>
+            <h3 class="mt-4 text-base font-bold text-ink">Pojok Baca &amp; Literasi</h3>
+            <p class="mt-1.5 text-sm text-muted">Sudut membaca yang hangat dengan koleksi buku cerita bergambar dan kisah keteladanan untuk menumbuhkan minat baca.</p>
+          </article>
+
+          <article class="card card-hover p-5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="w-10 h-10 rounded-sm bg-sage-50 border border-sage-200 text-sage-700 flex items-center justify-center shrink-0">
+                <i data-lucide="building-2" class="w-5 h-5" aria-hidden="true"></i>
+              </span>
+              <span class="chip chip-sage">Motorik &amp; Sains</span>
+            </div>
+            <h3 class="mt-4 text-base font-bold text-ink">Area Bermain &amp; Eksplorasi</h3>
+            <p class="mt-1.5 text-sm text-muted">Halaman dan sudut bermain teduh untuk senam pagi, aktivitas motorik kasar, serta percobaan sains sederhana.</p>
+          </article>
+
+          <article class="card card-hover p-5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="w-10 h-10 rounded-sm bg-sage-50 border border-sage-200 text-sage-700 flex items-center justify-center shrink-0">
+                <i data-lucide="school" class="w-5 h-5" aria-hidden="true"></i>
+              </span>
+              <span class="chip chip-peach">Layanan Sekolah</span>
+            </div>
+            <h3 class="mt-4 text-base font-bold text-ink">Ruang Tata Usaha &amp; Layanan Orang Tua</h3>
+            <p class="mt-1.5 text-sm text-muted">Ruang penerimaan tamu, administrasi pendaftaran, dan konsultasi perkembangan anak bersama guru dan kepala sekolah.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fasilitas & Keamanan Sekolah -->
+    <section id="fasilitas" class="py-12 sm:py-16 lg:py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+        <div class="section-head">
+          <p class="eyebrow">Sarana &amp; Lingkungan</p>
+          <h2 class="mt-2">Fasilitas Belajar &amp; Keamanan Sekolah</h2>
+          <p>Setiap ruang ditata dengan pencahayaan alami, perabot sudut tumpul ramah anak, dan pengawasan berkelanjutan.</p>
+        </div>
+
+        <div id="profil-facilities-grid" data-cms-pending class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <article class="card overflow-hidden">
+            <img src="assets/images/facilities/ruang-kelas.jpg" alt="Ruang kelas terang dengan furnitur kayu anak" width="1200" height="896" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover">
+            <div class="p-5">
+              <h3 class="text-base">Ruang Kelas Nyaman</h3>
+              <p class="mt-1.5 text-sm text-muted">Sirkulasi udara baik, meja-kursi proporsional anak, dan alat peraga edukatif terbuka.</p>
+            </div>
+          </article>
+
+          <article class="card overflow-hidden">
+            <div class="w-full aspect-[4/3] bg-cream border-b border-sage-100 flex flex-col items-center justify-center p-5 text-center">
+              <i data-lucide="trees" class="w-7 h-7 text-sage-600" aria-hidden="true"></i>
+              <p class="mt-2 text-xs font-semibold text-ink">Area Bermain Luar Ruang</p>
+              <p class="mt-1 text-[11px] text-muted">Halaman bermain teduh untuk aktivitas motorik anak.</p>
+            </div>
+            <div class="p-5">
+              <h3 class="text-base">Area Bermain Luar Ruang</h3>
+              <p class="mt-1.5 text-sm text-muted">Halaman terbuka teduh untuk permainan motorik kasar dan kebersamaan.</p>
+            </div>
+          </article>
+
+          <article class="card overflow-hidden">
+            <img src="assets/images/facilities/pojok-baca.jpg" alt="Pojok baca dengan rak buku anak" width="1200" height="896" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover">
+            <div class="p-5">
+              <h3 class="text-base">Pojok Baca</h3>
+              <p class="mt-1.5 text-sm text-muted">Koleksi buku cerita bergambar pilihan guna menumbuhkan kecintaan literasi.</p>
+            </div>
+          </article>
+
+          <article class="card overflow-hidden">
+            <img src="assets/images/facilities/mushola.jpg" alt="Mushola mini ramah anak" width="1200" height="896" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover">
+            <div class="p-5">
+              <h3 class="text-base">Mushola Mini</h3>
+              <p class="mt-1.5 text-sm text-muted">Tempat praktik wudhu dan shalat berjamaah yang bersih serta tenang.</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Lingkungan & Keamanan -->
+        <div class="mt-10 rounded-md bg-sage-50 border border-sage-200 p-6 sm:p-8">
+          <h3>Komitmen Lingkungan Aman &amp; Ramah Anak</h3>
+          <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 text-sm">
+            <div class="flex items-start gap-3">
+              <i data-lucide="shield-check" class="w-5 h-5 text-sage-700 shrink-0 mt-0.5" aria-hidden="true"></i>
+              <p class="text-muted"><strong class="text-ink block">Antar-Jemput Terpantau</strong> Penyerahan siswa dipastikan hanya kepada orang tua atau wali yang terdaftar.</p>
+            </div>
+            <div class="flex items-start gap-3">
+              <i data-lucide="check-circle-2" class="w-5 h-5 text-sage-700 shrink-0 mt-0.5" aria-hidden="true"></i>
+              <p class="text-muted"><strong class="text-ink block">Kebersihan &amp; Sanitasi</strong> Ruang kelas, alat main, dan toilet anak dibersihkan secara berkala.</p>
+            </div>
+            <div class="flex items-start gap-3">
+              <i data-lucide="droplets" class="w-5 h-5 text-sage-700 shrink-0 mt-0.5" aria-hidden="true"></i>
+              <p class="text-muted"><strong class="text-ink block">Pembiasaan Cuci Tangan</strong> Tersedia wastafel ramah tinggi badan anak sebelum makan dan sesudah bermain.</p>
+            </div>
+            <div class="flex items-start gap-3">
+              <i data-lucide="heart-pulse" class="w-5 h-5 text-sage-700 shrink-0 mt-0.5" aria-hidden="true"></i>
+              <p class="text-muted"><strong class="text-ink block">Kotak P3K &amp; UKS Dasar</strong> Perlengkapan pertolongan pertama siap siaga untuk penanganan ringan di sekolah.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-ink text-white pt-14 pb-10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/10">
+        <div class="md:col-span-5">
+          <a href="index.html" class="inline-flex items-center gap-3 rounded-md focus-ring">
+            <span class="w-11 h-11 rounded-xl bg-white p-1.5 flex items-center justify-center shrink-0">
+              <img src="assets/images/logo/logo-aisyiyah.png" alt="Logo Bustanul Athfal Aisyiyah Pacitan" width="36" height="34" class="w-full h-full object-contain">
+            </span>
+            <div>
+              <span class="block font-display font-extrabold text-lg leading-tight text-white">Bustanul Athfal</span>
+              <span class="block text-xs text-sage-200">Aisyiyah Pacitan</span>
+            </div>
+          </a>
+          <p class="mt-4 text-sm text-sage-100/90 max-w-sm">
+            Taman kanak-kanak Islami di bawah naungan 'Aisyiyah untuk anak usia 4–6 tahun di Pacitan.
+          </p>
+          <p class="mt-4 text-sm text-sage-200 flex items-start gap-2">
+            <i data-lucide="map-pin" class="w-4 h-4 text-sun shrink-0 mt-1" aria-hidden="true"></i>
+            <span>Jl. H. Samanhudi No. 05, Pacitan, Jawa Timur 63511</span>
+          </p>
+        </div>
+
+        <div class="md:col-span-3">
+          <h2 class="text-sm font-sans font-semibold text-sun">Halaman Website</h2>
+          <ul class="mt-4 grid grid-cols-2 md:grid-cols-1 gap-y-2.5 gap-x-4 text-sm text-sage-100/90">
+            <li><a href="index.html" class="hover:text-white transition-colors">Beranda</a></li>
+            <li><a href="profil.html" class="hover:text-white transition-colors">Profil Sekolah</a></li>
+            <li><a href="akademik.html" class="hover:text-white transition-colors">Program Pembelajaran</a></li>
+            <li><a href="akademik.html#program-unggulan" class="hover:text-white transition-colors">Program Unggulan</a></li>
+            <li><a href="galeri.html" class="hover:text-white transition-colors">Galeri Kegiatan</a></li>
+            <li><a href="prestasi.html" class="hover:text-white transition-colors">Prestasi Sekolah</a></li>
+            <li><a href="ppdb.html" class="hover:text-white transition-colors">Pendaftaran (PPDB)</a></li>
+            <li><a href="berita.html" class="hover:text-white transition-colors">Berita Sekolah</a></li>
+            <li><a href="faq.html" class="hover:text-white transition-colors">FAQ / Tanya Jawab</a></li>
+            <li><a href="index.html#kontak" class="hover:text-white transition-colors">Kontak &amp; Lokasi</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4">
+          <h2 class="text-sm font-sans font-semibold text-sun">Kontak &amp; Layanan</h2>
+          <ul class="mt-4 space-y-3 text-sm text-sage-100/90">
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="phone" class="w-4 h-4 text-sun shrink-0 mt-1" aria-hidden="true"></i>
+              <a href="#" data-wa class="hover:text-white transition-colors">Hubungi via WhatsApp Sekolah</a>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="mail" class="w-4 h-4 text-sun shrink-0 mt-1" aria-hidden="true"></i>
+              <span>Tata Usaha Bustanul Athfal Aisyiyah Pacitan</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="clock" class="w-4 h-4 text-sun shrink-0 mt-1" aria-hidden="true"></i>
+              <span>Senin – Sabtu, Jam Kerja Sekolah (6 Hari)</span>
+            </li>
+          </ul>
+
+          <div class="mt-5 flex items-center gap-3">
+            <a
+              href="#"
+              data-placeholder="Tautan media sosial belum tersedia."
+              aria-label="Instagram Bustanul Athfal Aisyiyah Pacitan"
+              class="w-11 h-11 rounded-full bg-white/10 text-white flex items-center justify-center hover:bg-sage-600 transition-colors"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+              </svg>
+            </a>
+            <a
+              href="#"
+              data-placeholder="Tautan media sosial belum tersedia."
+              aria-label="Facebook Bustanul Athfal Aisyiyah Pacitan"
+              class="w-11 h-11 rounded-full bg-white/10 text-white flex items-center justify-center hover:bg-sage-600 transition-colors"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+              </svg>
+            </a>
+            <a
+              href="#"
+              data-placeholder="Tautan media sosial belum tersedia."
+              aria-label="YouTube Bustanul Athfal Aisyiyah Pacitan"
+              class="w-11 h-11 rounded-full bg-white/10 text-white flex items-center justify-center hover:bg-sage-600 transition-colors"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/>
+                <path d="m10 15 5-3-5-3v6Z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-sage-200/90">
+        <p>&copy; <span data-year></span> Bustanul Athfal Aisyiyah Pacitan. Seluruh hak cipta dilindungi.</p>
+        <p>Pendidikan Anak Usia Dini Islami di Kabupaten Pacitan.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Actions -->
+  <div class="floating-actions fixed right-5 bottom-5 z-30 flex flex-col items-end gap-3">
+    <button
+      type="button"
+      id="back-to-top"
+      class="back-to-top w-11 h-11 rounded-full bg-white text-ink border border-sage-200 shadow-lift flex items-center justify-center hover:bg-sage-50"
+      aria-label="Kembali ke atas"
+    >
+      <i data-lucide="arrow-up" class="w-5 h-5" aria-hidden="true"></i>
+    </button>
+    <a
+      href="#"
+      data-wa
+      class="w-12 h-12 rounded-full bg-sage-600 text-white shadow-lift flex items-center justify-center hover:bg-sage-700 transition-colors"
+      aria-label="Hubungi via WhatsApp"
+    >
+      <i data-lucide="message-circle" class="w-6 h-6" aria-hidden="true"></i>
+    </a>
+  </div>
+
+  <div id="toast-region" role="status" aria-live="polite" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2"></div>
+
+  <script defer src="assets/js/vendor/lucide.min.js"></script>
+  <script defer src="assets/js/navigation.js"></script>
+  <script defer src="assets/js/main.js"></script>
+  <script defer src="assets/js/scenery.js"></script>
+  <script defer src="assets/js/api.js"></script>
+  <script defer src="assets/js/site-content.js"></script>
+</body>
+</html>

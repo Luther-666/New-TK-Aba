@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Logo TK ABA Pacitan">
+  <!-- Placeholder original SVG mark: ganti dengan logo resmi sekolah/lembaga -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="#6B8F71"/>
+  <!-- Small warm sun dot -->
+  <circle cx="44" cy="18" r="5" fill="#F3D98B"/>
+  <!-- White stem and two sprouting leaves -->
+  <path d="M32 50V26" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M32 39C23 39 17 32 17 24C25 24 31 30 32 39Z" fill="#FFFFFF"/>
+  <path d="M32 33C41 33 46 27 46 20C39 20 33 25 32 33Z" fill="#FAF8F1"/>
+</svg>

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prestasi Sekolah | Bustanul Athfal Aisyiyah Pacitan</title>
+  <meta name="description" content="Dokumentasi pencapaian, apresiasi, dan penghargaan resmi peserta didik serta lembaga Bustanul Athfal Aisyiyah Pacitan.">
+  <meta property="og:title" content="Prestasi Sekolah | Bustanul Athfal Aisyiyah Pacitan">
+  <meta property="og:description" content="Galeri pencapaian dan penghargaan Bustanul Athfal Aisyiyah Pacitan sebagai Sekolah Ramah Anak di Kabupaten Pacitan.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/images/hero/hero-main.jpg">
+  <meta name="theme-color" content="#15803D">
+  <link rel="icon" type="image/png" href="assets/favicon/favicon.png">
+
+  <script>document.documentElement.classList.add('js');</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind.config.js"></script>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body data-page="prestasi" class="bg-white text-ink antialiased">
+  <a href="#main" class="skip-link">Lewati ke konten utama</a>
+
+  <!-- Navbar -->
+  <header id="site-header" class="site-header is-solid fixed top-0 inset-x-0 z-40">
+    <nav aria-label="Navigasi utama" class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 h-16 lg:h-20 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 shrink-0 rounded-md focus-ring">
+        <img src="assets/images/logo/logo-aisyiyah.png" alt="Logo Bustanul Athfal Aisyiyah Pacitan" width="42" height="40" class="w-9 h-9 lg:w-10 lg:h-10 object-contain shrink-0">
+        <div>
+          <span class="block font-display font-extrabold text-sm sm:text-base lg:text-lg leading-tight text-ink">Bustanul Athfal</span>
+          <span class="block text-xs font-semibold text-sage-700 leading-tight">Aisyiyah Pacitan</span>
+        </div>
+      </a>
+
+      <ul class="hidden lg:flex items-center gap-3.5 xl:gap-5">
+        <li><a href="index.html" class="nav-link" data-nav="beranda">Beranda</a></li>
+        <li class="relative">
+          <button
+            type="button"
+            id="nav-profil-trigger"
+            class="nav-link"
+            data-nav="profil"
+            aria-expanded="false"
+            aria-controls="nav-profil-menu"
+          >
+            <span>Profil Sekolah</span>
+            <i data-lucide="chevron-down" data-chevron class="w-4 h-4 transition-transform duration-200" aria-hidden="true"></i>
+          </button>
+          <div id="nav-profil-menu" class="nav-dropdown-panel absolute left-0 top-full mt-2 w-64 p-2 z-50" hidden>
+            <ul class="space-y-1">
+              <li><a href="profil.html#sejarah" class="block px-3.5 py-2.5 rounded-sm text-sm font-medium text-ink hover:bg-sage-50 hover:text-sage-700 transition-colors">Sejarah &amp; Identitas</a></li>
+              <li><a href="profil.html#visi-misi" class="block px-3.5 py-2.5 rounded-sm text-sm font-medium text-ink hover:bg-sage-50 hover:text-sage-700 transition-colors">Visi &amp; Misi</a></li>
+              <li><a href="profil.html#sekolah-ramah-anak" class="block px-3.5 py-2.5 rounded-sm text-sm font-medium text-ink hover:bg-sage-50 hover:text-sage-700 transition-colors">Sekolah Ramah Anak</a></li>
+              <li><a href="profil.html#lorong-ruangan" class="block px-3.5 py-2.5 rounded-sm text-sm font-medium text-ink hover:bg-sage-50 hover:text-sage-700 transition-colors">Lorong &amp; Ruangan Kelas</a></li>
+              <li><a href="profil.html#tenaga-pendidik" class="block px-3.5 py-2.5 rounded-sm text-sm font-medium text-ink hover:bg-sage-50 hover:text-sage-700 transition-colors">Tenaga Pendidik</a></li>
+              <li><a href="profil.html#fasilitas" class="block px-3.5 py-2.5 rounded-sm text-sm font-medium text-ink hover:bg-sage-50 hover:text-sage-700 transition-colors">Fasilitas Sekolah</a></li>
+              <li class="pt-1 mt-1 border-t border-sage-100"><a href="berita.html" class="block px-3.5 py-2.5 rounded-sm text-sm font-medium text-ink hover:bg-sage-50 hover:text-sage-700 transition-colors">Berita &amp; Pengumuman</a></li>
+            </ul>
+          </div>
+        </li>
+        <li><a href="akademik.html" class="nav-link" data-nav="akademik">Program Pembelajaran</a></li>
+        <li><a href="galeri.html" class="nav-link" data-nav="galeri">Galeri</a></li>
+        <li><a href="prestasi.html" class="nav-link" data-nav="prestasi">Prestasi</a></li>
+        <li><a href="ppdb.html" class="nav-link" data-nav="ppdb">Pendaftaran</a></li>
+        <li><a href="index.html#kontak" class="nav-link" data-nav="kontak">Kontak</a></li>
+      </ul>
+
+      <div class="hidden xl:flex items-center gap-3 shrink-0">
+        <a href="ppdb.html#formulir-ppdb" class="btn btn-accent btn-sm whitespace-nowrap">Daftar</a>
+      </div>
+
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full bg-transparent text-ink hover:bg-ink/5 transition-colors"
+        aria-label="Buka menu navigasi"
+        aria-expanded="false"
+        aria-controls="mobile-menu-drawer"
+      >
+        <i data-lucide="menu" class="w-6 h-6" aria-hidden="true"></i>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-menu-backdrop" class="mobile-drawer-backdrop fixed inset-0 z-50 bg-ink/50 lg:hidden" hidden></div>
+  <div
+    id="mobile-menu-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Menu navigasi"
+    class="mobile-drawer-panel fixed inset-y-0 right-0 z-50 w-full max-w-sm bg-white shadow-lift flex flex-col lg:hidden"
+    hidden
+  >
+    <div class="flex items-center justify-between px-5 h-16 border-b border-sage-100">
+      <div class="flex items-center gap-2.5">
+        <img src="assets/images/logo/logo-aisyiyah.png" alt="Logo Bustanul Athfal Aisyiyah Pacitan" width="36" height="34" class="w-9 h-9 object-contain shrink-0">
+        <div>
+          <span class="block font-display font-extrabold text-sm leading-tight text-ink">Bustanul Athfal</span>
+          <span class="block text-xs font-semibold text-sage-700 leading-tight">Aisyiyah Pacitan</span>
+        </div>
+      </div>
+      <button type="button" id="mobile-menu-close" class="inline-flex items-center justify-center w-11 h-11 rounded-full border border-sage-200 text-ink hover:bg-sage-50" aria-label="Tutup menu">
+        <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto px-5 py-6">
+      <ul class="space-y-1.5">
+        <li><a href="index.html" data-nav="beranda" class="block px-3.5 py-2.5 rounded-sm text-base font-medium text-ink hover:bg-sage-50">Beranda</a></li>
+        <li>
+          <button type="button" id="mobile-profil-trigger" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-sm text-base font-medium text-ink hover:bg-sage-50" aria-expanded="false" aria-controls="mobile-profil-panel">
+            <span>Profil Sekolah</span>
+            <i data-lucide="chevron-down" data-chevron class="w-4 h-4 transition-transform duration-200" aria-hidden="true"></i>
+          </button>
+          <ul id="mobile-profil-panel" class="mt-1 ml-4 pl-3 border-l-2 border-sage-100 space-y-1" hidden>
+            <li><a href="profil.html#sejarah" class="block px-3 py-2 rounded-sm text-sm text-muted hover:text-sage-700 hover:bg-sage-50">Sejarah &amp; Identitas</a></li>
+            <li><a href="profil.html#visi-misi" class="block px-3 py-2 rounded-sm text-sm text-muted hover:text-sage-700 hover:bg-sage-50">Visi &amp; Misi</a></li>
+            <li><a href="profil.html#sekolah-ramah-anak" class="block px-3 py-2 rounded-sm text-sm text-muted hover:text-sage-700 hover:bg-sage-50">Sekolah Ramah Anak</a></li>
+            <li><a href="profil.html#lorong-ruangan" class="block px-3 py-2 rounded-sm text-sm text-muted hover:text-sage-700 hover:bg-sage-50">Lorong &amp; Ruangan Kelas</a></li>
+            <li><a href="profil.html#tenaga-pendidik" class="block px-3 py-2 rounded-sm text-sm text-muted hover:text-sage-700 hover:bg-sage-50">Tenaga Pendidik</a></li>
+            <li><a href="profil.html#fasilitas" class="block px-3 py-2 rounded-sm text-sm text-muted hover:text-sage-700 hover:bg-sage-50">Fasilitas Sekolah</a></li>
+          </ul>
+        </li>
+        <li><a href="akademik.html" data-nav="akademik" class="block px-3.5 py-2.5 rounded-sm text-base font-medium text-ink hover:bg-sage-50">Program Pembelajaran</a></li>
+        <li><a href="galeri.html" data-nav="galeri" class="block px-3.5 py-2.5 rounded-sm text-base font-medium text-ink hover:bg-sage-50">Galeri</a></li>
+        <li><a href="prestasi.html" data-nav="prestasi" class="block px-3.5 py-2.5 rounded-sm text-base font-medium text-ink hover:bg-sage-50">Prestasi</a></li>
+        <li><a href="ppdb.html" data-nav="ppdb" class="block px-3.5 py-2.5 rounded-sm text-base font-medium text-ink hover:bg-sage-50">Pendaftaran</a></li>
+        <li><a href="berita.html" data-nav="berita" class="block px-3.5 py-2.5 rounded-sm text-base font-medium text-ink hover:bg-sage-50">Berita Sekolah</a></li>
+        <li><a href="index.html#kontak" data-nav="kontak" class="block px-3.5 py-2.5 rounded-sm text-base font-medium text-ink hover:bg-sage-50">Kontak</a></li>
+      </ul>
+    </div>
+
+    <div class="p-5 border-t border-sage-100 space-y-3 bg-cream/70">
+      <a href="ppdb.html#formulir-ppdb" class="btn btn-accent w-full">Daftar Sekarang</a>
+      <a href="#" data-wa class="btn btn-secondary w-full">
+        <i data-lucide="message-circle" class="w-4 h-4 text-sage-700" aria-hidden="true"></i>
+        <span>Tanya via WhatsApp</span>
+      </a>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- Hero Prestasi -->
+    <section class="hero-wash pt-24 pb-12 sm:pt-28 lg:pt-32 lg:pb-16 border-b border-sage-200/70">
+      <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+        <nav aria-label="Breadcrumb" class="mb-6">
+          <ol class="flex items-center gap-2 text-sm text-ink/75">
+            <li><a href="index.html" class="hover:text-sage-700 transition-colors">Beranda</a></li>
+            <li aria-hidden="true"><i data-lucide="chevron-right" class="w-4 h-4"></i></li>
+            <li aria-current="page" class="font-semibold text-sage-700">Prestasi</li>
+          </ol>
+        </nav>
+
+        <div class="max-w-3xl">
+          <span class="chip chip-white mb-3">
+            <i data-lucide="trophy" class="w-4 h-4 text-accent-600" aria-hidden="true"></i>
+            <span>Apresiasi &amp; Penghargaan</span>
+          </span>
+          <h1>Prestasi Sekolah</h1>
+          <p class="mt-4 text-base sm:text-lg text-ink/80">
+            Dokumentasi pencapaian, penghargaan, dan partisipasi positif peserta didik serta lembaga Bustanul Athfal Aisyiyah Pacitan dalam berbagai kegiatan edukatif, keagamaan, seni, dan kreativitas anak.
+          </p>
+          <div class="mt-5 flex flex-wrap items-center gap-2 text-sm">
+            <span class="slogan-pill-bisa">Bisa</span>
+            <span class="slogan-pill-hebat">Hebat</span>
+            <span class="slogan-pill-gembira">Gembira</span>
+            <span class="slogan-pill-siap">Siap Bersekolah</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galeri & Daftar Prestasi -->
+    <section class="py-12 sm:py-16 lg:py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-sage-100">
+          <div>
+            <p class="eyebrow">Galeri Dokumentasi Prestasi</p>
+            <h2 class="mt-1 text-2xl sm:text-3xl">Catatan Penghargaan &amp; Pencapaian Resmi</h2>
+          </div>
+          <p id="prestasi-count" class="text-xs sm:text-sm font-medium text-muted" aria-live="polite">
+            Menunggu dokumentasi prestasi resmi sekolah
+          </p>
+        </div>
+
+        <!-- Grid Kartu Prestasi (Diisi Dinamis dari PostgreSQL / Panel Admin) -->
+        <div id="prestasi-grid" class="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" hidden></div>
+
+        <!-- Honest Ready State (Ditampilkan jika belum ada data prestasi resmi yang diinput) -->
+        <div id="prestasi-empty" class="mt-10">
+          <div class="card p-7 sm:p-10 bg-cream border-sage-200 text-center max-w-3xl mx-auto">
+            <span class="w-16 h-16 mx-auto rounded-2xl bg-white border border-sage-200 shadow-soft text-accent-600 flex items-center justify-center">
+              <i data-lucide="award" class="w-8 h-8" aria-hidden="true"></i>
+            </span>
+            <span class="mt-4 chip chip-sun">Halaman Siap Diisi Data Resmi Sekolah</span>
+            <h3 class="mt-3 text-xl sm:text-2xl font-bold text-ink">Dokumentasi Prestasi Resmi Belum Dipublikasikan</h3>
+            <p class="mt-3 text-sm sm:text-base text-muted max-w-2xl mx-auto">
+              Kami hanya menampilkan dokumentasi prestasi dan penghargaan asli Bustanul Athfal Aisyiyah Pacitan. Pihak sekolah dapat menambahkan foto dokumentasi, nama kegiatan/penghargaan, keterangan, dan tahun pencapaian kapan saja melalui Panel Admin.
+            </p>
+
+            <div class="mt-7 grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
+              <div class="p-4 rounded-sm bg-white border border-sage-100">
+                <span class="chip chip-sage text-xs">1. Foto Dokumentasi</span>
+                <p class="mt-2 text-xs text-muted">Menampilkan foto kegiatan, piala, piagam, atau momen penyerahan penghargaan asli.</p>
+              </div>
+              <div class="p-4 rounded-sm bg-white border border-sage-100">
+                <span class="chip chip-sun text-xs">2. Nama Penghargaan</span>
+                <p class="mt-2 text-xs text-muted">Judul lomba, kejuaraan, atau apresiasi resmi tingkat kecamatan, kabupaten, maupun provinsi.</p>
+              </div>
+              <div class="p-4 rounded-sm bg-white border border-sage-100">
+                <span class="chip chip-peach text-xs">3. Keterangan &amp; Tahun</span>
+                <p class="mt-2 text-xs text-muted">Ringkasan singkat pencapaian beserta tahun pelaksanaan yang tersusun rapi otomatis.</p>
+              </div>
+            </div>
+
+            <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+              <a href="galeri.html" class="btn btn-primary btn-sm">Lihat Galeri Kegiatan</a>
+              <a href="ppdb.html" class="btn btn-secondary btn-sm">Info Pendaftaran (PPDB)</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-ink text-white pt-14 pb-10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/10">
+        <div class="md:col-span-5">
+          <a href="index.html" class="inline-flex items-center gap-3 rounded-md focus-ring">
+            <span class="w-11 h-11 rounded-xl bg-white p-1.5 flex items-center justify-center shrink-0">
+              <img src="assets/images/logo/logo-aisyiyah.png" alt="Logo Bustanul Athfal Aisyiyah Pacitan" width="36" height="34" class="w-full h-full object-contain">
+            </span>
+            <div>
+              <span class="block font-display font-extrabold text-lg leading-tight text-white">Bustanul Athfal</span>
+              <span class="block text-xs text-sage-200">Aisyiyah Pacitan</span>
+            </div>
+          </a>
+          <p class="mt-4 text-sm text-sage-100/90 max-w-sm">
+            Taman kanak-kanak Islami dan Sekolah Ramah Anak di bawah naungan 'Aisyiyah untuk anak usia 4–6 tahun di Pacitan.
+          </p>
+          <p class="mt-4 text-sm text-sage-200 flex items-start gap-2">
+            <i data-lucide="map-pin" class="w-4 h-4 text-sun shrink-0 mt-1" aria-hidden="true"></i>
+            <span>Jl. H. Samanhudi No. 05, Pacitan, Jawa Timur 63511</span>
+          </p>
+        </div>
+
+        <div class="md:col-span-3">
+          <h2 class="text-sm font-sans font-semibold text-sun">Halaman Website</h2>
+          <ul class="mt-4 grid grid-cols-2 md:grid-cols-1 gap-y-2.5 gap-x-4 text-sm text-sage-100/90">
+            <li><a href="index.html" class="hover:text-white transition-colors">Beranda</a></li>
+            <li><a href="profil.html" class="hover:text-white transition-colors">Profil Sekolah</a></li>
+            <li><a href="akademik.html" class="hover:text-white transition-colors">Program Pembelajaran</a></li>
+            <li><a href="akademik.html#program-unggulan" class="hover:text-white transition-colors">Program Unggulan</a></li>
+            <li><a href="galeri.html" class="hover:text-white transition-colors">Galeri Kegiatan</a></li>
+            <li><a href="prestasi.html" class="hover:text-white transition-colors">Prestasi Sekolah</a></li>
+            <li><a href="ppdb.html" class="hover:text-white transition-colors">Pendaftaran (PPDB)</a></li>
+            <li><a href="berita.html" class="hover:text-white transition-colors">Berita Sekolah</a></li>
+            <li><a href="faq.html" class="hover:text-white transition-colors">FAQ / Tanya Jawab</a></li>
+            <li><a href="index.html#kontak" class="hover:text-white transition-colors">Kontak &amp; Lokasi</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4">
+          <h2 class="text-sm font-sans font-semibold text-sun">Kontak &amp; Layanan</h2>
+          <ul class="mt-4 space-y-3 text-sm text-sage-100/90">
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="phone" class="w-4 h-4 text-sun shrink-0 mt-1" aria-hidden="true"></i>
+              <a href="#" data-wa class="hover:text-white transition-colors">WhatsApp Admin &amp; PPDB Sekolah</a>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="mail" class="w-4 h-4 text-sun shrink-0 mt-1" aria-hidden="true"></i>
+              <span>Tata Usaha Bustanul Athfal Aisyiyah Pacitan</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="clock" class="w-4 h-4 text-sun shrink-0 mt-1" aria-hidden="true"></i>
+              <span>Senin – Sabtu, Jam Kerja Sekolah (6 Hari)</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-sage-200/90">
+        <p>&copy; <span data-year></span> Bustanul Athfal Aisyiyah Pacitan. Seluruh hak cipta dilindungi.</p>
+        <p>Pendidikan Anak Usia Dini Islami di Kabupaten Pacitan.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="floating-actions fixed right-5 bottom-5 z-30 flex flex-col items-end gap-3">
+    <button type="button" id="back-to-top" class="back-to-top w-11 h-11 rounded-full bg-white text-ink border border-sage-200 shadow-lift flex items-center justify-center hover:bg-sage-50" aria-label="Kembali ke atas">
+      <i data-lucide="arrow-up" class="w-5 h-5" aria-hidden="true"></i>
+    </button>
+    <a href="#" data-wa class="w-12 h-12 rounded-full bg-sage-600 text-white shadow-lift flex items-center justify-center hover:bg-sage-700 transition-colors" aria-label="Hubungi via WhatsApp">
+      <i data-lucide="message-circle" class="w-6 h-6" aria-hidden="true"></i>
+    </a>
+  </div>
+
+  <div id="toast-region" role="status" aria-live="polite" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2"></div>
+
+  <script defer src="assets/js/vendor/lucide.min.js"></script>
+  <script defer src="assets/js/navigation.js"></script>
+  <script defer src="assets/js/main.js"></script>
+  <script defer src="assets/js/scenery.js"></script>
+  <script defer src="assets/js/api.js"></script>
+  <script defer src="assets/js/site-content.js"></script>
+</body>
+</html>

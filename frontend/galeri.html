@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galeri Kegiatan | Bustanul Athfal Aisyiyah Pacitan</title>
+  <meta name="description" content="Galeri dokumentasi kegiatan anak dan fasilitas belajar Bustanul Athfal Aisyiyah Pacitan.">
+  <meta property="og:title" content="Galeri Kegiatan | Bustanul Athfal Aisyiyah Pacitan">
+  <meta property="og:description" content="Kumpulan momen belajar, bermain, kegiatan keagamaan, dan fasilitas ramah anak di Bustanul Athfal Aisyiyah Pacitan.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/images/activities/manasik-haji.jpg">
+  <meta name="theme-color" content="#15803D">
+  <link rel="icon" type="image/png" href="assets/favicon/favicon.png">
+
+  <script>document.documentElement.classList.add('js');</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind.config.js"></script>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body data-page="galeri" class="bg-white text-ink antialiased">
+  <a href="#main" class="skip-link">Lewati ke konten utama</a>
+
+  <!-- Navbar -->
+  <header id="site-header" class="site-header is-solid fixed top-0 inset-x-0 z-40">
+    <nav aria-label="Navigasi utama" class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 h-16 lg:h-20 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 shrink-0 rounded-md focus-ring">
+        <img src="assets/images/logo/logo-aisyiyah.png" alt="Logo Bustanul Athfal Aisyiyah Pacitan" width="42" height="40" class="w-9 h-9 lg:w-10 lg:h-10 object-contain shrink-0">
+        <div>
+          <span class="block font-display font-extrabold text-sm sm:text-base lg:text-lg leading-tight text-ink">Bustanul Athfal</span>
+          <span class="block text-xs font-semibold text-sage-700 leading-tight">Aisyiyah Pacitan</span>
+        </div>
+      </a>
+
+      <ul class="hidden lg:flex items-center gap-3.5 xl:gap-5">
+        <li><a href="index.html" class="nav-link" data-nav="beranda">Beranda</a></li>
+        <li class="relative">
+          <button
+            type="button"
+            id="nav-profil-trigger"
+            class="nav-link"
+            data-nav="profil"
+            aria-expanded="false"
+            aria-controls="nav-profil-menu"
+          >
+            <span>Profil Sekolah</span>
+            <i data-lucide="chevron-down" data-chevron class="w-4 h-4 transition-transform duration-200" aria-hidden="true"></i>
+          </button>
+          <div id="nav-profil-menu" class="nav-dropdown-panel absolute left-0 top-full mt-2 w-64 p-2 z-50" hidden>
+            <ul class="space-y-1">
+              <li><a href="profil.html#sejarah" class="block px-3.5 py-2.5 rounded-sm text-sm font-medium text-ink hover:bg-sage-50 hover:text-sage-700 transition-colors">Sejarah &amp; Identitas</a></li>
+              <li><a href="profil.html#visi-misi" class="block px-3.5 py-2.5 rounded-sm text-sm font-medium text-ink hover:bg-sage-50 hover:text-sage-700 transition-colors">Visi &amp; Misi</a></li>
+              <li><a href="profil.html#sekolah-ramah-anak" class="block px-3.5 py-2.5 rounded-sm text-sm font-medium text-ink hover:bg-sage-50 hover:text-sage-700 transition-colors">Sekolah Ramah Anak</a></li>
+              <li><a href="profil.html#lorong-ruangan" class="block px-3.5 py-2.5 rounded-sm text-sm font-medium text-ink hover:bg-sage-50 hover:text-sage-700 transition-colors">Lorong &amp; Ruangan Kelas</a></li>
+              <li><a href="profil.html#tenaga-pendidik" class="block px-3.5 py-2.5 rounded-sm text-sm font-medium text-ink hover:bg-sage-50 hover:text-sage-700 transition-colors">Tenaga Pendidik</a></li>
+              <li><a href="profil.html#fasilitas" class="block px-3.5 py-2.5 rounded-sm text-sm font-medium text-ink hover:bg-sage-50 hover:text-sage-700 transition-colors">Fasilitas Sekolah</a></li>
+              <li class="pt-1 mt-1 border-t border-sage-100"><a href="berita.html" class="block px-3.5 py-2.5 rounded-sm text-sm font-medium text-ink hover:bg-sage-50 hover:text-sage-700 transition-colors">Berita &amp; Pengumuman</a></li>
+            </ul>
+          </div>
+        </li>
+        <li><a href="akademik.html" class="nav-link" data-nav="akademik">Program Pembelajaran</a></li>
+        <li><a href="galeri.html" class="nav-link" data-nav="galeri">Galeri</a></li>
+        <li><a href="prestasi.html" class="nav-link" data-nav="prestasi">Prestasi</a></li>
+        <li><a href="ppdb.html" class="nav-link" data-nav="ppdb">Pendaftaran</a></li>
+        <li><a href="index.html#kontak" class="nav-link" data-nav="kontak">Kontak</a></li>
+      </ul>
+
+      <div class="hidden xl:flex items-center gap-3 shrink-0">
+        <a href="ppdb.html#formulir-ppdb" class="btn btn-accent btn-sm whitespace-nowrap">Daftar</a>
+      </div>
+
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full bg-transparent text-ink hover:bg-ink/5 transition-colors"
+        aria-label="Buka menu navigasi"
+        aria-expanded="false"
+        aria-controls="mobile-menu-drawer"
+      >
+        <i data-lucide="menu" class="w-6 h-6" aria-hidden="true"></i>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-menu-backdrop" class="mobile-drawer-backdrop fixed inset-0 z-50 bg-ink/50 lg:hidden" hidden></div>
+  <div
+    id="mobile-menu-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Menu navigasi"
+    class="mobile-drawer-panel fixed inset-y-0 right-0 z-50 w-full max-w-sm bg-white shadow-lift flex flex-col lg:hidden"
+    hidden
+  >
+    <div class="flex items-center justify-between px-5 h-16 border-b border-sage-100">
+      <div class="flex items-center gap-2.5">
+        <img src="assets/images/logo/logo-aisyiyah.png" alt="Logo Bustanul Athfal Aisyiyah Pacitan" width="36" height="34" class="w-9 h-9 object-contain shrink-0">
+        <div>
+          <span class="block font-display font-extrabold text-sm leading-tight text-ink">Bustanul Athfal</span>
+          <span class="block text-xs font-semibold text-sage-700 leading-tight">Aisyiyah Pacitan</span>
+        </div>
+      </div>
+      <button type="button" id="mobile-menu-close" class="inline-flex items-center justify-center w-11 h-11 rounded-full border border-sage-200 text-ink hover:bg-sage-50" aria-label="Tutup menu">
+        <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto px-5 py-6">
+      <ul class="space-y-1.5">
+        <li><a href="index.html" data-nav="beranda" class="block px-3.5 py-2.5 rounded-sm text-base font-medium text-ink hover:bg-sage-50">Beranda</a></li>
+        <li>
+          <button type="button" id="mobile-profil-trigger" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-sm text-base font-medium text-ink hover:bg-sage-50" aria-expanded="false" aria-controls="mobile-profil-panel">
+            <span>Profil Sekolah</span>
+            <i data-lucide="chevron-down" data-chevron class="w-4 h-4 transition-transform duration-200" aria-hidden="true"></i>
+          </button>
+          <ul id="mobile-profil-panel" class="mt-1 ml-4 pl-3 border-l-2 border-sage-100 space-y-1" hidden>
+            <li><a href="profil.html#sejarah" class="block px-3 py-2 rounded-sm text-sm text-muted hover:text-sage-700 hover:bg-sage-50">Sejarah &amp; Identitas</a></li>
+            <li><a href="profil.html#visi-misi" class="block px-3 py-2 rounded-sm text-sm text-muted hover:text-sage-700 hover:bg-sage-50">Visi &amp; Misi</a></li>
+            <li><a href="profil.html#sekolah-ramah-anak" class="block px-3 py-2 rounded-sm text-sm text-muted hover:text-sage-700 hover:bg-sage-50">Sekolah Ramah Anak</a></li>
+            <li><a href="profil.html#lorong-ruangan" class="block px-3 py-2 rounded-sm text-sm text-muted hover:text-sage-700 hover:bg-sage-50">Lorong &amp; Ruangan Kelas</a></li>
+            <li><a href="profil.html#tenaga-pendidik" class="block px-3 py-2 rounded-sm text-sm text-muted hover:text-sage-700 hover:bg-sage-50">Tenaga Pendidik</a></li>
+            <li><a href="profil.html#fasilitas" class="block px-3 py-2 rounded-sm text-sm text-muted hover:text-sage-700 hover:bg-sage-50">Fasilitas Sekolah</a></li>
+          </ul>
+        </li>
+        <li><a href="akademik.html" data-nav="akademik" class="block px-3.5 py-2.5 rounded-sm text-base font-medium text-ink hover:bg-sage-50">Program Pembelajaran</a></li>
+        <li><a href="galeri.html" data-nav="galeri" class="block px-3.5 py-2.5 rounded-sm text-base font-medium text-ink hover:bg-sage-50">Galeri</a></li>
+        <li><a href="prestasi.html" data-nav="prestasi" class="block px-3.5 py-2.5 rounded-sm text-base font-medium text-ink hover:bg-sage-50">Prestasi</a></li>
+        <li><a href="ppdb.html" data-nav="ppdb" class="block px-3.5 py-2.5 rounded-sm text-base font-medium text-ink hover:bg-sage-50">Pendaftaran</a></li>
+        <li><a href="berita.html" data-nav="berita" class="block px-3.5 py-2.5 rounded-sm text-base font-medium text-ink hover:bg-sage-50">Berita Sekolah</a></li>
+        <li><a href="index.html#kontak" data-nav="kontak" class="block px-3.5 py-2.5 rounded-sm text-base font-medium text-ink hover:bg-sage-50">Kontak</a></li>
+      </ul>
+    </div>
+
+    <div class="p-5 border-t border-sage-100 space-y-3 bg-cream/70">
+      <a href="ppdb.html" class="btn btn-accent w-full">Daftar Sekarang</a>
+      <a href="#" data-wa class="btn btn-secondary w-full">
+        <i data-lucide="message-circle" class="w-4 h-4 text-sage-700" aria-hidden="true"></i>
+        <span>Tanya via WhatsApp</span>
+      </a>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- Hero (Mode 1: Hero Wash) -->
+    <section class="hero-wash pt-24 pb-12 sm:pt-28 lg:pt-32 lg:pb-16 border-b border-sage-200/70">
+      <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+        <nav aria-label="Breadcrumb" class="mb-6">
+          <ol class="flex items-center gap-2 text-sm text-ink/75">
+            <li><a href="index.html" class="hover:text-sage-700 transition-colors">Beranda</a></li>
+            <li aria-hidden="true"><i data-lucide="chevron-right" class="w-4 h-4"></i></li>
+            <li aria-current="page" class="font-semibold text-sage-700">Galeri</li>
+          </ol>
+        </nav>
+
+        <h1>Galeri Kegiatan &amp; Ruang Belajar</h1>
+        <p class="mt-4 text-base sm:text-lg text-ink/80 max-w-2xl">
+          Pilih kategori di bawah untuk menyaring dokumentasi, atau klik foto mana saja untuk memperbesar serta menelusuri galeri.
+        </p>
+      </div>
+    </section>
+
+    <!-- Filter & Grid -->
+    <!-- Galeri dokumentasi kegiatan belajar, bermain, dan pembiasaan karakter -->
+    <section class="py-12 sm:py-16 lg:py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 border-b border-sage-100">
+          <div id="gallery-filter-group" role="group" aria-label="Filter kategori galeri" class="flex flex-wrap gap-2.5">
+            <button type="button" data-gallery-filter="semua" aria-pressed="true" class="btn btn-primary btn-sm">Semua</button>
+            <button type="button" data-gallery-filter="keagamaan" aria-pressed="false" class="btn btn-secondary btn-sm">Keagamaan</button>
+            <button type="button" data-gallery-filter="belajar" aria-pressed="false" class="btn btn-secondary btn-sm">Belajar</button>
+            <button type="button" data-gallery-filter="kreativitas" aria-pressed="false" class="btn btn-secondary btn-sm">Kreativitas</button>
+            <button type="button" data-gallery-filter="fasilitas" aria-pressed="false" class="btn btn-secondary btn-sm">Fasilitas</button>
+          </div>
+          <p id="gallery-count" class="text-sm text-muted font-medium" aria-live="polite">Menampilkan 13 foto dokumentasi</p>
+        </div>
+
+        <div id="gallery-grid" class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <figure data-gallery-item data-category="keagamaan" data-category-label="Keagamaan" data-title="Manasik Haji Cilik" data-caption="Praktik rukun Islam kelima berkelompok di halaman sekolah untuk menanamkan kecintaan beribadah sejak dini." class="card card-hover overflow-hidden group">
+            <button type="button" data-lightbox-trigger class="block w-full text-left focus-ring">
+              <div class="relative overflow-hidden">
+                <img src="assets/images/activities/manasik-haji.jpg" alt="Anak-anak mengikuti praktik Manasik Haji Cilik" width="1200" height="896" fetchpriority="high" decoding="async" class="w-full aspect-[4/3] object-cover transition-transform duration-300 group-hover:scale-[1.03]">
+                <span class="chip chip-sun absolute top-3 left-3">Keagamaan</span>
+              </div>
+              <figcaption class="p-5">
+                <h2 class="text-base font-bold">Manasik Haji Cilik</h2>
+                <p class="mt-1 text-sm text-muted">Pengenalan ibadah haji dengan suasana gembira dan tertib.</p>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure data-gallery-item data-category="keagamaan" data-category-label="Keagamaan" data-title="Pembiasaan Doa Harian" data-caption="Anak-anak melantunkan doa harian dan surat pendek bersama guru di awal kegiatan pagi." class="card card-hover overflow-hidden group">
+            <button type="button" data-lightbox-trigger class="block w-full text-left focus-ring">
+              <div class="relative overflow-hidden">
+                <img src="assets/images/hero/about-2.jpg" alt="Anak-anak berdoa bersama guru di ruang kelas" width="1200" height="896" decoding="async" class="w-full aspect-[4/3] object-cover transition-transform duration-300 group-hover:scale-[1.03]">
+                <span class="chip chip-sun absolute top-3 left-3">Keagamaan</span>
+              </div>
+              <figcaption class="p-5">
+                <h2 class="text-base font-bold">Pembiasaan Doa Harian</h2>
+                <p class="mt-1 text-sm text-muted">Menanamkan adab berdoa dan ketenangan diri sejak pagi.</p>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure data-gallery-item data-category="belajar" data-category-label="Belajar" data-title="Belajar Sambil Bermain Balok" data-caption="Melatih logika ruang, kerja sama, dan imajinasi anak melalui permainan konstruksi balok kayu." class="card card-hover overflow-hidden group">
+            <button type="button" data-lightbox-trigger class="block w-full text-left focus-ring">
+              <div class="relative overflow-hidden">
+                <img src="assets/images/hero/hero-main.jpg" alt="Guru mendampingi siswa menyusun balok kayu" width="896" height="1200" decoding="async" class="w-full aspect-[4/3] object-cover transition-transform duration-300 group-hover:scale-[1.03]">
+                <span class="chip chip-sage absolute top-3 left-3">Belajar</span>
+              </div>
+              <figcaption class="p-5">
+                <h2 class="text-base font-bold">Bermain Balok Edukatif</h2>
+                <p class="mt-1 text-sm text-muted">Melatih koordinasi tangan, fokus, dan kerja sama.</p>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure data-gallery-item data-category="belajar" data-category-label="Belajar" data-title="Literasi & Membaca Cerita" data-caption="Sesi membacakan buku cerita bergambar untuk memperkaya kosakata dan daya simak anak." class="card card-hover overflow-hidden group">
+            <button type="button" data-lightbox-trigger class="block w-full text-left focus-ring">
+              <div class="relative overflow-hidden">
+                <img src="assets/images/hero/about-1.jpg" alt="Guru membacakan buku cerita di hadapan siswa" width="1200" height="896" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover transition-transform duration-300 group-hover:scale-[1.03]">
+                <span class="chip chip-sage absolute top-3 left-3">Belajar</span>
+              </div>
+              <figcaption class="p-5">
+                <h2 class="text-base font-bold">Sesi Bercerita Bersama</h2>
+                <p class="mt-1 text-sm text-muted">Mengasah imajinasi dan kemampuan menyimak anak.</p>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure data-gallery-item data-category="kreativitas" data-category-label="Kreativitas" data-title="Kriya & Kerajinan Tangan" data-caption="Anak membuat karya lipat dan kolase kertas guna melatih motorik halus dan rasa percaya diri." class="card card-hover overflow-hidden group">
+            <button type="button" data-lightbox-trigger class="block w-full text-left focus-ring">
+              <div class="relative overflow-hidden">
+                <img src="assets/images/activities/kriya.jpg" alt="Siswa berkarya kerajinan kertas di meja belajar" width="1200" height="896" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover transition-transform duration-300 group-hover:scale-[1.03]">
+                <span class="chip chip-peach absolute top-3 left-3">Kreativitas</span>
+              </div>
+              <figcaption class="p-5">
+                <h2 class="text-base font-bold">Kriya &amp; Kreativitas</h2>
+                <p class="mt-1 text-sm text-muted">Eksplorasi seni gunting-tempel dan warna di kelas.</p>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure data-gallery-item data-category="kreativitas" data-category-label="Kreativitas" data-title="Market Day Anak" data-caption="Melatih jiwa kewirausahaan sederhana, sopan santun saat berinteraksi, dan pengenalan jajanan sehat." class="card card-hover overflow-hidden group">
+            <button type="button" data-lightbox-trigger class="block w-full text-left focus-ring">
+              <div class="relative overflow-hidden">
+                <img src="assets/images/activities/market-day.jpg" alt="Anak-anak berjualan buah dan camilan pada acara Market Day" width="1200" height="896" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover transition-transform duration-300 group-hover:scale-[1.03]">
+                <span class="chip chip-peach absolute top-3 left-3">Kreativitas</span>
+              </div>
+              <figcaption class="p-5">
+                <h2 class="text-base font-bold">Market Day Anak</h2>
+                <p class="mt-1 text-sm text-muted">Belajar berhitung sederhana sambil berinteraksi santun.</p>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure data-gallery-item data-category="belajar" data-category-label="Belajar" data-title="Berkebun & Cinta Alam" data-caption="Mengenalkan proses pertumbuhan tanaman melalui praktik langsung menyiram sayuran sekolah." class="card card-hover overflow-hidden group">
+            <button type="button" data-lightbox-trigger class="block w-full text-left focus-ring">
+              <div class="relative overflow-hidden">
+                <img src="assets/images/activities/berkebun.jpg" alt="Anak-anak menyiram tanaman sayur bersama guru" width="1200" height="896" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover transition-transform duration-300 group-hover:scale-[1.03]">
+                <span class="chip chip-sage absolute top-3 left-3">Belajar</span>
+              </div>
+              <figcaption class="p-5">
+                <h2 class="text-base font-bold">Berkebun &amp; Cinta Alam</h2>
+                <p class="mt-1 text-sm text-muted">Menumbuhkan kepedulian terhadap tanaman dan lingkungan.</p>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure data-gallery-item data-category="kreativitas" data-category-label="Kreativitas" data-title="Senam Pagi Ceria" data-caption="Aktivitas kebugaran pagi di halaman teduh sebelum memasuki kegiatan kelas inti." class="card card-hover overflow-hidden group">
+            <button type="button" data-lightbox-trigger class="block w-full text-left focus-ring">
+              <div class="relative overflow-hidden">
+                <img src="assets/images/activities/senam-pagi.jpg" alt="Anak-anak melakukan senam pagi bersama guru" width="1200" height="896" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover transition-transform duration-300 group-hover:scale-[1.03]">
+                <span class="chip chip-peach absolute top-3 left-3">Kreativitas</span>
+              </div>
+              <figcaption class="p-5">
+                <h2 class="text-base font-bold">Senam Pagi Ceria</h2>
+                <p class="mt-1 text-sm text-muted">Menjaga kebugaran dan keceriaan motorik kasar anak.</p>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure data-gallery-item data-category="belajar" data-category-label="Belajar" data-title="Apresiasi Hari Guru" data-caption="Melatih rasa hormat dan terima kasih anak kepada pendidik dengan karya bunga buatan tangan." class="card card-hover overflow-hidden group">
+            <button type="button" data-lightbox-trigger class="block w-full text-left focus-ring">
+              <div class="relative overflow-hidden">
+                <img src="assets/images/news/hari-guru.jpg" alt="Anak-anak menyerahkan bunga kertas kepada guru" width="1200" height="896" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover transition-transform duration-300 group-hover:scale-[1.03]">
+                <span class="chip chip-sage absolute top-3 left-3">Belajar</span>
+              </div>
+              <figcaption class="p-5">
+                <h2 class="text-base font-bold">Peringatan Hari Guru</h2>
+                <p class="mt-1 text-sm text-muted">Momen kehangatan antara peserta didik dan pendidik.</p>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure data-gallery-item data-category="fasilitas" data-category-label="Fasilitas" data-title="Ruang Kelas Nyaman" data-caption="Penataan meja rendah, rak alat permainan edukatif terbuka, dan jendela terang alami." class="card card-hover overflow-hidden group">
+            <button type="button" data-lightbox-trigger class="block w-full text-left focus-ring">
+              <div class="relative overflow-hidden">
+                <img src="assets/images/facilities/ruang-kelas.jpg" alt="Suasana ruang kelas bersih dengan cahaya matahari" width="1200" height="896" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover transition-transform duration-300 group-hover:scale-[1.03]">
+                <span class="chip chip-white absolute top-3 left-3">Fasilitas</span>
+              </div>
+              <figcaption class="p-5">
+                <h2 class="text-base font-bold">Ruang Kelas Nyaman</h2>
+                <p class="mt-1 text-sm text-muted">Lingkungan belajar yang tenang dan terorganisasi rapi.</p>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure data-gallery-item data-category="fasilitas" data-category-label="Fasilitas" data-title="Pojok Baca & Literasi" data-caption="Sudut nyaman dengan rak buku rendah agar anak mudah memilih bacaan kesukaannya sendiri." class="card card-hover overflow-hidden group">
+            <button type="button" data-lightbox-trigger class="block w-full text-left focus-ring">
+              <div class="relative overflow-hidden">
+                <img src="assets/images/facilities/pojok-baca.jpg" alt="Pojok baca ramah anak dengan bantal duduk" width="1200" height="896" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover transition-transform duration-300 group-hover:scale-[1.03]">
+                <span class="chip chip-white absolute top-3 left-3">Fasilitas</span>
+              </div>
+              <figcaption class="p-5">
+                <h2 class="text-base font-bold">Pojok Baca &amp; Literasi</h2>
+                <p class="mt-1 text-sm text-muted">Ruang baca hangat untuk membangun budaya literasi dini.</p>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure data-gallery-item data-category="keagamaan" data-category-label="Keagamaan" data-title="Mushola Mini Ramah Anak" data-caption="Ruang ibadah bersih dengan karpet lembut dan sajadah kecil tertata rapi untuk latihan shalat." class="card card-hover overflow-hidden group">
+            <button type="button" data-lightbox-trigger class="block w-full text-left focus-ring">
+              <div class="relative overflow-hidden">
+                <img src="assets/images/facilities/mushola.jpg" alt="Interior mushola mini ramah anak" width="1200" height="896" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover transition-transform duration-300 group-hover:scale-[1.03]">
+                <span class="chip chip-sun absolute top-3 left-3">Keagamaan</span>
+              </div>
+              <figcaption class="p-5">
+                <h2 class="text-base font-bold">Mushola Mini</h2>
+                <p class="mt-1 text-sm text-muted">Sarana pembiasaan ibadah harian yang bersih dan nyaman.</p>
+              </figcaption>
+            </button>
+          </figure>
+
+          <figure data-gallery-item data-category="fasilitas" data-category-label="Fasilitas" data-title="Ruang Layanan & Konsultasi PPDB" data-caption="Area penerimaan orang tua dan konsultasi perkembangan anak bersama kepala sekolah dan guru." class="card card-hover overflow-hidden group">
+            <button type="button" data-lightbox-trigger class="block w-full text-left focus-ring">
+              <div class="relative overflow-hidden">
+                <img src="assets/images/news/ppdb-2027.jpg" alt="Ruang konsultasi orang tua dan guru di sekolah" width="1200" height="896" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover transition-transform duration-300 group-hover:scale-[1.03]">
+                <span class="chip chip-white absolute top-3 left-3">Fasilitas</span>
+              </div>
+              <figcaption class="p-5">
+                <h2 class="text-base font-bold">Ruang Konsultasi Orang Tua</h2>
+                <p class="mt-1 text-sm text-muted">Fasilitas diskusi ramah antara wali murid dan pihak sekolah.</p>
+              </figcaption>
+            </button>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Image Lightbox Modal -->
+  <div
+    id="gallery-lightbox"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightbox-title"
+    hidden
+  >
+    <div class="modal-panel max-w-3xl p-4 sm:p-6">
+      <div class="flex items-center justify-between gap-4 pb-3 border-b border-sage-100">
+        <div class="flex items-center gap-2.5">
+          <span id="lightbox-category" class="chip chip-sage">Kategori</span>
+          <span id="lightbox-counter" class="text-xs font-medium text-muted">1 / 13</span>
+        </div>
+        <button type="button" id="lightbox-close" class="w-11 h-11 rounded-full border border-sage-200 text-ink flex items-center justify-center hover:bg-sage-50" aria-label="Tutup lightbox">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="mt-4 rounded-md overflow-hidden bg-cream border border-sage-100">
+        <img id="lightbox-image" src="assets/images/activities/manasik-haji.jpg" alt="Pratinjau foto galeri" class="w-full max-h-[60vh] object-contain mx-auto">
+      </div>
+
+      <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 id="lightbox-title" class="text-lg font-bold text-ink">Judul Foto</h2>
+          <p id="lightbox-caption" class="mt-1 text-sm text-muted">Keterangan foto.</p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" id="lightbox-prev" class="btn btn-secondary btn-sm" aria-label="Foto sebelumnya">
+            <i data-lucide="chevron-left" class="w-4 h-4" aria-hidden="true"></i>
+            <span>Sebelumnya</span>
+          </button>
+          <button type="button" id="lightbox-next" class="btn btn-primary btn-sm" aria-label="Foto berikutnya">
+            <span>Berikutnya</span>
+            <i data-lucide="chevron-right" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-ink text-white pt-14 pb-10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/10">
+        <div class="md:col-span-5">
+          <a href="index.html" class="inline-flex items-center gap-3 rounded-md focus-ring">
+            <span class="w-11 h-11 rounded-xl bg-white p-1.5 flex items-center justify-center shrink-0">
+              <img src="assets/images/logo/logo-aisyiyah.png" alt="Logo Bustanul Athfal Aisyiyah Pacitan" width="36" height="34" class="w-full h-full object-contain">
+            </span>
+            <div>
+              <span class="block font-display font-extrabold text-lg leading-tight text-white">Bustanul Athfal</span>
+              <span class="block text-xs text-sage-200">Aisyiyah Pacitan</span>
+            </div>
+          </a>
+          <p class="mt-4 text-sm text-sage-100/90 max-w-sm">
+            Taman kanak-kanak Islami di bawah naungan 'Aisyiyah untuk anak usia 4–6 tahun di Pacitan.
+          </p>
+          <p class="mt-4 text-sm text-sage-200 flex items-start gap-2">
+            <i data-lucide="map-pin" class="w-4 h-4 text-sun shrink-0 mt-1" aria-hidden="true"></i>
+            <span>Jl. H. Samanhudi No. 05, Pacitan, Jawa Timur 63511</span>
+          </p>
+        </div>
+
+        <div class="md:col-span-3">
+          <h2 class="text-sm font-sans font-semibold text-sun">Halaman Website</h2>
+          <ul class="mt-4 grid grid-cols-2 md:grid-cols-1 gap-y-2.5 gap-x-4 text-sm text-sage-100/90">
+            <li><a href="index.html" class="hover:text-white transition-colors">Beranda</a></li>
+            <li><a href="profil.html" class="hover:text-white transition-colors">Profil Sekolah</a></li>
+            <li><a href="akademik.html" class="hover:text-white transition-colors">Program Pembelajaran</a></li>
+            <li><a href="akademik.html#program-unggulan" class="hover:text-white transition-colors">Program Unggulan</a></li>
+            <li><a href="galeri.html" class="hover:text-white transition-colors">Galeri Kegiatan</a></li>
+            <li><a href="prestasi.html" class="hover:text-white transition-colors">Prestasi Sekolah</a></li>
+            <li><a href="ppdb.html" class="hover:text-white transition-colors">Pendaftaran (PPDB)</a></li>
+            <li><a href="berita.html" class="hover:text-white transition-colors">Berita Sekolah</a></li>
+            <li><a href="faq.html" class="hover:text-white transition-colors">FAQ / Tanya Jawab</a></li>
+            <li><a href="index.html#kontak" class="hover:text-white transition-colors">Kontak &amp; Lokasi</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4">
+          <h2 class="text-sm font-sans font-semibold text-sun">Kontak &amp; Layanan</h2>
+          <ul class="mt-4 space-y-3 text-sm text-sage-100/90">
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="phone" class="w-4 h-4 text-sun shrink-0 mt-1" aria-hidden="true"></i>
+              <a href="#" data-wa class="hover:text-white transition-colors">WhatsApp Admin &amp; PPDB Sekolah</a>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="mail" class="w-4 h-4 text-sun shrink-0 mt-1" aria-hidden="true"></i>
+              <span>Tata Usaha Bustanul Athfal Aisyiyah Pacitan</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="clock" class="w-4 h-4 text-sun shrink-0 mt-1" aria-hidden="true"></i>
+              <span>Senin – Sabtu, Jam Kerja Sekolah (6 Hari)</span>
+            </li>
+          </ul>
+
+          <div class="mt-5 flex items-center gap-3">
+            <a href="#" data-placeholder="Tautan media sosial belum tersedia." aria-label="Instagram Bustanul Athfal Aisyiyah Pacitan" class="w-11 h-11 rounded-full bg-white/10 text-white flex items-center justify-center hover:bg-sage-600 transition-colors">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+            </a>
+            <a href="#" data-placeholder="Tautan media sosial belum tersedia." aria-label="Facebook Bustanul Athfal Aisyiyah Pacitan" class="w-11 h-11 rounded-full bg-white/10 text-white flex items-center justify-center hover:bg-sage-600 transition-colors">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="#" data-placeholder="Tautan media sosial belum tersedia." aria-label="YouTube Bustanul Athfal Aisyiyah Pacitan" class="w-11 h-11 rounded-full bg-white/10 text-white flex items-center justify-center hover:bg-sage-600 transition-colors">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3v6Z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-sage-200/90">
+        <p>&copy; <span data-year></span> Bustanul Athfal Aisyiyah Pacitan. Seluruh hak cipta dilindungi.</p>
+        <p>Pendidikan Anak Usia Dini Islami di Kabupaten Pacitan.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="floating-actions fixed right-5 bottom-5 z-30 flex flex-col items-end gap-3">
+    <button type="button" id="back-to-top" class="back-to-top w-11 h-11 rounded-full bg-white text-ink border border-sage-200 shadow-lift flex items-center justify-center hover:bg-sage-50" aria-label="Kembali ke atas">
+      <i data-lucide="arrow-up" class="w-5 h-5" aria-hidden="true"></i>
+    </button>
+    <a href="#" data-wa class="w-12 h-12 rounded-full bg-sage-600 text-white shadow-lift flex items-center justify-center hover:bg-sage-700 transition-colors" aria-label="Hubungi via WhatsApp">
+      <i data-lucide="message-circle" class="w-6 h-6" aria-hidden="true"></i>
+    </a>
+  </div>
+
+  <div id="toast-region" role="status" aria-live="polite" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2"></div>
+
+  <script defer src="assets/js/vendor/lucide.min.js"></script>
+  <script defer src="assets/js/navigation.js"></script>
+  <script defer src="assets/js/main.js"></script>
+  <script defer src="assets/js/scenery.js"></script>
+  <script defer src="assets/js/api.js"></script>
+  <script defer src="assets/js/gallery.js"></script>
+</body>
+</html>
